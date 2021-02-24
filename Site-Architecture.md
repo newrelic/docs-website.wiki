@@ -68,14 +68,12 @@ For more information, see [`CONTRIBUTING.md`](https://github.com/newrelic/docs-w
 ## 🗂 Directory structure
 Here is a list of the commonly-used directories (see below for a description of each):
 ```
-.github/
-  | workflows/
+.github/workflows/
 codemods/
 gatsby/
 plugins/
 rehype-plugins/
-scripts/
-  | actions/
+scripts/actions/
 src/
   | @newrelic/gatsby-theme-newrelic/
   | announcements/
@@ -99,6 +97,24 @@ src/
   | utils/
 static/
 ```
+
+| Path | Description |
+| - | - |
+| [`.github/workflows/`](https://github.com/newrelic/docs-website/tree/develop/.github/workflows) | Configuration for our Github actions ([see below](#-github-actions)) |
+| [`codemods/`](https://github.com/newrelic/docs-website/tree/develop/codemods) | Files & utilities used when migrating from the previous site |
+| [`gatsby/`](https://github.com/newrelic/docs-website/tree/develop/gatsby) | Gatsby lifecycle functions |
+| [`plugins/`](https://github.com/newrelic/docs-website/tree/develop/plugins) | Custom Gatsby plugins |
+| [`rehype-plugins/`](https://github.com/newrelic/docs-website/tree/develop/rehype-plugins) | Plugins used by [rehype](https://github.com/rehypejs/rehype) (HTML AST parser) |
+| [`scripts/actions/`](https://github.com/newrelic/docs-website/tree/develop/scripts/actions) | Node scripts used by Github actions |
+| [`src/@newrelic/gatsby-theme-newrelic/`](https://github.com/newrelic/docs-website/tree/develop/src/%40newrelic/gatsby-theme-newrelic) | [Shadowing](https://www.gatsbyjs.com/docs/how-to/plugins-and-themes/shadowing/) (replacing) parts of our theme |
+| [`src/announcements/`](https://github.com/newrelic/docs-website/tree/develop/src/announcements) | MDX files that power our [Announcement Banner](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#announcements) |
+| [`src/components/`](https://github.com/newrelic/docs-website/tree/develop/src/components/) | Docs site-specific React components |
+| [`src/content/docs/`](https://github.com/newrelic/docs-website/tree/develop/src/content/docs) | Main site content (MDX) |
+| [`src/content/whats-new/`](https://github.com/newrelic/docs-website/tree/develop/src/content/whats-new) | Whats new posts (grouped by date) |
+| [`src/data-dictionary/events/`](https://github.com/newrelic/docs-website/tree/develop/src/data-dictionary/events) | Content that powers the [Attribute Dictionary](https://docs.newrelic.com/attribute-dictionary) |
+| [`src/data/`](https://github.com/newrelic/docs-website/tree/develop/src/data) | Misc. site configuration and state management |
+| [`src/i18n/content`](https://github.com/newrelic/docs-website/tree/develop/src/i18n/content) | Site content in languages other than English |
+
 
 ## 🤖 Github actions
 Content coming soon.
