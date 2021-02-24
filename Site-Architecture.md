@@ -10,6 +10,14 @@ How does this thing work?
 * [Local development](#-local-development)
 * [Directory structure](#-directory-structure)
 * [Github actions](#-github-actions)
+  * [Build and cache site](#build-and-cache-site)
+  * [Build with Swiftype content](#build-with-swiftype-content)
+  * [Add slugs to translation queue](#add-slugs-to-translation-queque)
+  * [Send content to be translated](#send-content-to-be-translated)
+  * [Check status of translation jobs](#check-status-of-transation-jobs)
+  * [Release](#release)
+  * [Sync data dictionary](#sync-data-dictionary)
+  * [Validate Pull Request](#validate-pull-request)
 
 ## 🥞 Stack
 At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [React](https://reactjs.org/) and [MDX](https://mdxjs.com/). It uses [Gatsby](https://www.gatsbyjs.com/) as a static site generator and is hosted on [AWS Amplify](https://aws.amazon.com/amplify/).
@@ -122,4 +130,68 @@ src/
 | [`src/utils/`](https://github.com/newrelic/docs-website/tree/develop/src/utils) | Constants and common helper utilities |
 
 ## 🤖 Github actions
-Content coming soon.
+We use Github actions to perform a number of CI-related tasks. The workflow files are defined via YAML in [`.github/workflows`](https://github.com/newrelic/docs-website/tree/develop/.github/workflows). Many of them rely on scripts that can be found in [`scripts/actions/`](https://github.com/newrelic/docs-website/tree/develop/scripts/actions).
+
+_NOTE: The translated-related jobs are documented further in an internal document._
+
+### Build and cache site
+| Workflow file | Trigger |
+| - | - |
+| [`build-cache.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-cache.yml) | New code pushed to `develop` |
+
+Since Amplify does not always accurately communicate the success of PR builds ([aws-amplify/amplify-console#550](https://github.com/aws-amplify/amplify-console/issues/550)), we run our own build of the site. This will be run when a new pull request is made and is required to pass before new code can be merged into `develop`.
+
+### Build with Swiftype content
+| Workflow file | Trigger |
+| - | - |
+| [`build-with-swiftype-content.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-with-swiftype-content.yml) | Not currently running |
+
+This will run at regular intervals and gather "related resources" for each page using _Swiftype_. This is done by running a script (`yarn run build:related-content`), checking in some additional files, and pushing the new content to `main`. We have a [similar action](https://github.com/newrelic/developer-website/blob/develop/.github/workflows/fetch-related-content.yml) for the developer website that runs every day.
+
+### Add slugs to translation queue
+| Workflow file | Trigger |
+| - | - |
+| [`get-slugs-to-translate.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/get-slugs-to-translate.yml) | A pull request, with MDX files, is merged into `main` |
+
+This action looks at any PR that contains MDX files. If any of the MDX files have `translate` in frontmatter, it will save the path to the file in a "to be translated" queue. This queue is sent to our translation vendor via another action (see below).
+
+All of the translation-related workflows use _AWS DynamoDB_ to store state between job runs.
+
+### Send content to be translated
+| Workflow file | Trigger |
+| - | - |
+| [`send-content-to-translate.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/send-content-to-translate.yml) | Not currently running |
+
+This will run at regular intervals and send everything in the "to be translated" queue to our translation vendor. This allows us to batch translation requests rather than sending a new request for _every_ edit.
+
+All of the translation-related workflows use _AWS DynamoDB_ to store state between job runs.
+
+### Check status of translation jobs
+| Workflow file | Trigger |
+| - | - |
+| [`check-translations-and-deserialize.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/check-translations-and-deserialize.yml) | Not currently running |
+
+This will run at regular intervals and check if there are any pages that have been successfully translated by our vendor. If any translation jobs are complete, this will pull down the new content, de-serialize it, and create a new pull request with the translated content.
+
+All of the translation-related workflows use _AWS DynamoDB_ to store state between job runs.
+
+### Release
+| Workflow file | Trigger |
+| - | - |
+| [`release.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/release.yml) | A pull request is merged into `main` |
+
+Creates a New Relic deployment marker using [`newrelic/deployment-marker-action`](https://github.com/newrelic/deployment-marker-action).
+
+### Sync data dictionary
+| Workflow file | Trigger |
+| - | - |
+| [`sync-data-dictionary.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/sync-data-dictionary.yml) | Daily (12am) |
+
+Syncs the attribute definition data from the repository to the data dictionary service.
+
+### Validate Pull Request
+| Workflow file | Trigger |
+| - | - |
+| [`validate-pr.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/validate-pr.yml) | Pull request created into `develop` or `main` |
+
+Builds the site, runs a test suite, and lints the code. This is run on every pull request and is used as an automated way to check if a pull request is "passing".
