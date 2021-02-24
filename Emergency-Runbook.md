@@ -6,7 +6,7 @@ This site is hosted on [AWS Amplify](https://aws.amazon.com/amplify/) and is mai
 * [#documentation](https://newrelic.slack.com/archives/C0DSGL3FZ) (for content requests)
 * [#devex-bots](https://newrelic.slack.com/archives/CPRSYR26M) (alert and deployment updates)
 * [Alert policy](https://staging.one.nr/0BoQDBP1Ryv)
-* Architecture diagram (TODO: add link when [#823](https://github.com/newrelic/docs-website/issues/823) has been completed)
+* [Architecture notes](https://github.com/newrelic/docs-website/wiki/Site-Architecture)
 
 # Troubleshooting
 | Scenario | Severity | Resolution |
