@@ -41,10 +41,29 @@ In addition to the technologies listed above, we use a number of [Gatsby plugins
 New Relic has developed a [Gatsby theme](https://www.gatsbyjs.com/docs/themes/) which includes components and configuration shared across several website. The [Open Source](https://opensource.newrelic.com/) and [Developer](https://developer.newrelic.com/) site both make use of this theme. For more information on how to use the components and configuration, refer to the [`README`](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic).
 
 ### 🌐 Hosting and deployment
-Content coming soon.
+The site is currently hosted on [AWS Amplify](https://aws.amazon.com/amplify/) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Amplify will:
+
+1. Build the site by running `yarn build:production`.
+2. If the build succeeds, deploy the new version.
+3. If the build fails, do keep the previous version deployed.
+
+Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found in the "checks" tab for the pull request.
+
+For more information about our CD settings, check out the [`amplify.yml`](https://github.com/newrelic/docs-website/blob/develop/amplify.yml) file. For information about other CI processes, see [Github actions](#-github-actions) below.
 
 ## 🖥 Local development
-Content coming soon. (Don't forget about conventional commits)
+To run the project locally, you will need the following dependencies:
+* Node 12.x
+* Yarn
+
+To get the project running locally, follow these steps:
+1. Clone the repository.
+2. Install the dependencies by running `yarn`.
+3. Start the development server by running `yarn start`.
+
+The first time you start the server on a machine, it will take a while to run. Subsequent runs should be faster (Gatsby caching).
+
+For more information, see [`CONTRIBUTING.md`](https://github.com/newrelic/docs-website/blob/develop/CONTRIBUTING.md).
 
 ## 🗂 Directory structure
 Content coming soon.
