@@ -28,8 +28,8 @@ At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [R
 | [React](https://reactjs.org/) | Custom components & view layer |
 | [GraphQL](https://graphql.org/) | Querying content within the site |
 | [Emotion](/docs/introduction) | CSS in JS (styles) |
-| [Github Actions](https://github.com/features/actions) | Task automation (see below) |
-| [AWS Amplify](https://aws.amazon.com/amplify/) | Hosting & deployments (see below) |
+| [Github Actions](https://github.com/features/actions) | Task automation ([see below](#-github-actions)) |
+| [AWS Amplify](https://aws.amazon.com/amplify/) | Hosting & deployments ([see below](#-hosting-and-deployment)) |
 | [Yarn](https://yarnpkg.com/) | Package management & task runner |
 
 ### 🔌 Gatsby plugins
@@ -44,7 +44,7 @@ New Relic has developed a [Gatsby theme](https://www.gatsbyjs.com/docs/themes/) 
 Content coming soon.
 
 ## 🖥 Local development
-Content coming soon.
+Content coming soon. (Don't forget about conventional commits)
 
 ## 🗂 Directory structure
 Content coming soon.
