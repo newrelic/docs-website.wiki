@@ -66,7 +66,39 @@ The first time you start the server on a machine, it will take a while to run. S
 For more information, see [`CONTRIBUTING.md`](https://github.com/newrelic/docs-website/blob/develop/CONTRIBUTING.md).
 
 ## 🗂 Directory structure
-Content coming soon.
+Here is a list of the commonly-used directories (see below for a description of each):
+```
+.github/
+  | workflows/
+codemods/
+gatsby/
+plugins/
+rehype-plugins/
+scripts/
+  | actions/
+src/
+  | @newrelic/gatsby-theme-newrelic/
+  | announcements/
+  | components/
+  | content/
+      | docs/
+      | whats-new/
+  | data-dictionary/events/
+  | data/
+  | hooks/
+  | i18n/
+      | content/
+      | nav/
+      | translations/
+  | images/
+  | layouts/
+  | manual-edits/
+  | nav/
+  | pages/
+  | templates/
+  | utils/
+static/
+```
 
 ## 🤖 Github actions
 Content coming soon.
