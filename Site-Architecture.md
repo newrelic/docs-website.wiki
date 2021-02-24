@@ -88,14 +88,12 @@ src/
       | content/
       | nav/
       | translations/
-  | images/
   | layouts/
   | manual-edits/
   | nav/
   | pages/
   | templates/
   | utils/
-static/
 ```
 
 | Path | Description |
@@ -113,8 +111,15 @@ static/
 | [`src/content/whats-new/`](https://github.com/newrelic/docs-website/tree/develop/src/content/whats-new) | Whats new posts (grouped by date) |
 | [`src/data-dictionary/events/`](https://github.com/newrelic/docs-website/tree/develop/src/data-dictionary/events) | Content that powers the [Attribute Dictionary](https://docs.newrelic.com/attribute-dictionary) |
 | [`src/data/`](https://github.com/newrelic/docs-website/tree/develop/src/data) | Misc. site configuration and state management |
-| [`src/i18n/content`](https://github.com/newrelic/docs-website/tree/develop/src/i18n/content) | Site content in languages other than English |
-
+| [`src/i18n/content/`](https://github.com/newrelic/docs-website/tree/develop/src/i18n/content) | Site content in languages other than English |
+| [`src/i18n/nav/`](https://github.com/newrelic/docs-website/tree/develop/src/i18n/nav) | JSON files for navigation in other languages |
+| [`src/i18n/translations`](https://github.com/newrelic/docs-website/tree/develop/src/i18n/translations) | JSON files for individual translation strings |
+| [`src/layouts/`](https://github.com/newrelic/docs-website/tree/develop/src/layouts) | React components that control the overall site layout |
+| [`src/manual-edits/`](https://github.com/newrelic/docs-website/tree/develop/src/manual-edits) | Content that was adjusted manually during pre-migration development |
+| [`src/nav/`](https://github.com/newrelic/docs-website/tree/develop/src/nav) | YAML files for configuring the site navigation |
+| [`src/pages/`](https://github.com/newrelic/docs-website/tree/develop/src/pages) | Unique top-level pages (e.g. the [404](https://docs.newrelic.com/404) page) |
+| [`src/templates/`](https://github.com/newrelic/docs-website/tree/develop/src/templates) | React components that control page-specific layout |
+| [`src/utils/`](https://github.com/newrelic/docs-website/tree/develop/src/utils) | Constants and common helper utilities |
 
 ## 🤖 Github actions
 Content coming soon.
