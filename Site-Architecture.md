@@ -1,33 +1,38 @@
-How does this thing work?
+# Table of Contents
 
-## Table of Contents
-* [Stack](#-stack)
-  * [JAMstack](#-jamstack)
-  * [Tools](#tools)
-  * [Gatsby plugins](#-gatsby-plugins)
-  * [Gatsby theme](#-gatsby-theme)
-  * [Hosting and deployment](#-hosting-and-deployment)
-* [Local development](#-local-development)
-* [Directory structure](#-directory-structure)
-* [Github actions](#-github-actions)
-  * [Build and cache site](#build-and-cache-site)
-  * [Build with Swiftype content](#build-with-swiftype-content)
-  * [Add slugs to translation queue](#add-slugs-to-translation-queue)
-  * [Send content to be translated](#send-content-to-be-translated)
-  * [Check status of translation jobs](#check-status-of-transation-jobs)
-  * [Release](#release)
-  * [Sync data dictionary](#sync-data-dictionary)
-  * [Validate Pull Request](#validate-pull-request)
+- [Table of Contents](#table-of-contents)
+  - [🥞 Stack](#-stack)
+    - [🎸 JAMstack](#-jamstack)
+    - [🛠 Tools](#-tools)
+    - [🔌 Gatsby plugins](#-gatsby-plugins)
+    - [🎨 Gatsby theme](#-gatsby-theme)
+    - [🌐 Hosting and deployment](#-hosting-and-deployment)
+  - [🖥 Local development](#-local-development)
+  - [🗂 Directory structure](#-directory-structure)
+  - [🤖 Github actions](#-github-actions)
+    - [Build and cache site](#build-and-cache-site)
+    - [Build with Swiftype content](#build-with-swiftype-content)
+    - [Add slugs to translation queue](#add-slugs-to-translation-queue)
+    - [Send content to be translated](#send-content-to-be-translated)
+    - [Check status of translation jobs](#check-status-of-translation-jobs)
+    - [Release](#release)
+    - [Sync data dictionary](#sync-data-dictionary)
+    - [Validate Pull Request](#validate-pull-request)
+  - [✨ "Docs as a Service" JSON endpoints](#-docs-as-a-service-json-endpoints)
+    - [What's New NR1 Announcements](#whats-new-nr1-announcements)
 
 ## 🥞 Stack
+
 At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [React](https://reactjs.org/) and [MDX](https://mdxjs.com/). It uses [Gatsby](https://www.gatsbyjs.com/) as a static site generator and is hosted on [AWS Amplify](https://aws.amazon.com/amplify/).
 
 ### 🎸 JAMstack
+
 [JAM](https://jamstack.wtf/#what-is-jamstack) stands for Javascript, APIs & Markup. A core part of the site architecture is [Gatsby](https://www.gatsbyjs.com/) which is used as a static-site generator. Pages are built by combining Markup (MDX) and Javascript (React) and hosted as static HTML files.
 
 > There is _no_ back-end or CMS powering the site.
 
 ### 🛠 Tools
+
 | Tool | Description |
 | - | - |
 | [Gatsby](https://www.gatsbyjs.com/) | Static site generator |
@@ -41,14 +46,17 @@ At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [R
 | [Yarn](https://yarnpkg.com/) | Package management & task runner |
 
 ### 🔌 Gatsby plugins
+
 In addition to the technologies listed above, we use a number of [Gatsby plugins](https://www.gatsbyjs.com/plugins). In addition to established third-party plugins, we've also created a few [custom plugins](https://github.com/newrelic/docs-website/tree/develop/plugins) to handle specific tasks. For a complete list of plugins, check out our [`package.json`](https://github.com/newrelic/docs-website/blob/develop/package.json) file.
 
 ### 🎨 Gatsby theme
+
 [`newrelic/gatsby-theme-newrelic`](https://github.com/newrelic/gatsby-theme-newrelic/)
 
 New Relic has developed a [Gatsby theme](https://www.gatsbyjs.com/docs/themes/) which includes components and configuration shared across several website. The [Open Source](https://opensource.newrelic.com/) and [Developer](https://developer.newrelic.com/) site both make use of this theme. For more information on how to use the components and configuration, refer to the [`README`](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic).
 
 ### 🌐 Hosting and deployment
+
 The site is currently hosted on [AWS Amplify](https://aws.amazon.com/amplify/) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Amplify will:
 
 1. Build the site by running `yarn build:production`.
@@ -60,11 +68,14 @@ Additionally, whenever a pull request is created, a "preview" environment will b
 For more information about our CD settings, check out the [`amplify.yml`](https://github.com/newrelic/docs-website/blob/develop/amplify.yml) file. For information about other CI processes, see [Github actions](#-github-actions) below.
 
 ## 🖥 Local development
+
 To run the project locally, you will need the following dependencies:
+
 * Node 12.x
 * Yarn
 
 To get the project running locally, follow these steps:
+
 1. Clone the repository.
 2. Install the dependencies by running `yarn`.
 3. Start the development server by running `yarn start`.
@@ -74,7 +85,9 @@ The first time you start the server on a machine, it will take a while to run. S
 For more information, see [`CONTRIBUTING.md`](https://github.com/newrelic/docs-website/blob/develop/CONTRIBUTING.md).
 
 ## 🗂 Directory structure
+
 Here is a list of the commonly-used directories (see below for a description of each):
+
 ```
 .github/workflows/
 codemods/
@@ -130,11 +143,13 @@ src/
 | [`src/utils/`](https://github.com/newrelic/docs-website/tree/develop/src/utils) | Constants and common helper utilities |
 
 ## 🤖 Github actions
+
 We use Github actions to perform a number of CI-related tasks. The workflow files are defined via YAML in [`.github/workflows`](https://github.com/newrelic/docs-website/tree/develop/.github/workflows). Many of them rely on scripts that can be found in [`scripts/actions/`](https://github.com/newrelic/docs-website/tree/develop/scripts/actions).
 
 _NOTE: The translated-related jobs are documented further in an internal document._
 
 ### Build and cache site
+
 | Workflow file | Trigger |
 | - | - |
 | [`build-cache.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-cache.yml) | New code pushed to `develop` |
@@ -142,6 +157,7 @@ _NOTE: The translated-related jobs are documented further in an internal documen
 Since Amplify does not always accurately communicate the success of PR builds ([aws-amplify/amplify-console#550](https://github.com/aws-amplify/amplify-console/issues/550)), we run our own build of the site. This will be run when a new pull request is made and is required to pass before new code can be merged into `develop`.
 
 ### Build with Swiftype content
+
 | Workflow file | Trigger |
 | - | - |
 | [`build-with-swiftype-content.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-with-swiftype-content.yml) | Not currently running |
@@ -149,6 +165,7 @@ Since Amplify does not always accurately communicate the success of PR builds ([
 This will run at regular intervals and gather "related resources" for each page using _Swiftype_. This is done by running a script (`yarn run build:related-content`), checking in some additional files, and pushing the new content to `main`. We have a [similar action](https://github.com/newrelic/developer-website/blob/develop/.github/workflows/fetch-related-content.yml) for the developer website that runs every day.
 
 ### Add slugs to translation queue
+
 | Workflow file | Trigger |
 | - | - |
 | [`get-slugs-to-translate.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/get-slugs-to-translate.yml) | A pull request, with MDX files, is merged into `main` |
@@ -158,6 +175,7 @@ This action looks at any PR that contains MDX files. If any of the MDX files hav
 All of the translation-related workflows use _AWS DynamoDB_ to store state between job runs.
 
 ### Send content to be translated
+
 | Workflow file | Trigger |
 | - | - |
 | [`send-content-to-translate.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/send-content-to-translate.yml) | Not currently running |
@@ -167,6 +185,7 @@ This will run at regular intervals and send everything in the "to be translated"
 All of the translation-related workflows use _AWS DynamoDB_ to store state between job runs.
 
 ### Check status of translation jobs
+
 | Workflow file | Trigger |
 | - | - |
 | [`check-translations-and-deserialize.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/check-translations-and-deserialize.yml) | Not currently running |
@@ -176,6 +195,7 @@ This will run at regular intervals and check if there are any pages that have be
 All of the translation-related workflows use _AWS DynamoDB_ to store state between job runs.
 
 ### Release
+
 | Workflow file | Trigger |
 | - | - |
 | [`release.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/release.yml) | A pull request is merged into `main` |
@@ -183,6 +203,7 @@ All of the translation-related workflows use _AWS DynamoDB_ to store state betwe
 Creates a New Relic deployment marker using [`newrelic/deployment-marker-action`](https://github.com/newrelic/deployment-marker-action).
 
 ### Sync data dictionary
+
 | Workflow file | Trigger |
 | - | - |
 | [`sync-data-dictionary.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/sync-data-dictionary.yml) | Daily (12am) |
@@ -190,8 +211,25 @@ Creates a New Relic deployment marker using [`newrelic/deployment-marker-action`
 Syncs the attribute definition data from the repository to the data dictionary service.
 
 ### Validate Pull Request
+
 | Workflow file | Trigger |
 | - | - |
 | [`validate-pr.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/validate-pr.yml) | Pull request created into `develop` or `main` |
 
 Builds the site, runs a test suite, and lints the code. This is run on every pull request and is used as an automated way to check if a pull request is "passing".
+
+## ✨ "Docs as a Service" JSON endpoints
+
+The Docs site has JSON data endpoints that can be used however you see fit. These endpoints serve up docs content in a standard easy to use format.
+
+### What's New NR1 Announcements
+
+What's new announcements highlight new product features in the New Relic One Platform.
+
+https://docs-preview.newrelic.com/api/nr1/content/nr1-announcements.json
+
+> This endpoint can be used to fetch the entire NR1 announcement.
+
+https://docs-preview.newrelic.com/api/nr1/content/nr1-announcements/ids.json
+
+> This endpoint can be used to fetch just the ID of the NR1 announcement.
