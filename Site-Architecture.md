@@ -23,7 +23,7 @@ How does this thing work?
 At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [React](https://reactjs.org/) and [MDX](https://mdxjs.com/). It uses [Gatsby](https://www.gatsbyjs.com/) as a static site generator and is hosted on [AWS Amplify](https://aws.amazon.com/amplify/).
 
 ### 🎸 JAMstack
-[JAM](https://jamstack.wtf/#what-is-jamstack) stands for Javascript, APIs & Markup. A core part of the site architecture is [Gatsby](https://www.gatsbyjs.com/) which is uses as a static-site generator. Pages are built by combining Markup (MDX) and Javascript (React) and hosted as static HTML files.
+[JAM](https://jamstack.wtf/#what-is-jamstack) stands for Javascript, APIs & Markup. A core part of the site architecture is [Gatsby](https://www.gatsbyjs.com/) which is used as a static-site generator. Pages are built by combining Markup (MDX) and Javascript (React) and hosted as static HTML files.
 
 > There is _no_ back-end or CMS powering the site.
 
