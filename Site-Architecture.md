@@ -12,7 +12,7 @@ How does this thing work?
 * [Github actions](#-github-actions)
   * [Build and cache site](#build-and-cache-site)
   * [Build with Swiftype content](#build-with-swiftype-content)
-  * [Add slugs to translation queue](#add-slugs-to-translation-queque)
+  * [Add slugs to translation queue](#add-slugs-to-translation-queue)
   * [Send content to be translated](#send-content-to-be-translated)
   * [Check status of translation jobs](#check-status-of-transation-jobs)
   * [Release](#release)
