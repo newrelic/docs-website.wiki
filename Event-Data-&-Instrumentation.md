@@ -1,1 +1,75 @@
 # Docs Site Event Data & Instrumentation
+
+This page outlines the event data and instrumentation approach for the Docs Site. There several different ways to view this data
+to track site behavior and other site analytics. If you work for New Relic and have questions on how this data is used,
+where it's available in NR1 Dashboards or Amplitude or GA, please reach out the Developer Enablement help channel in Slack for assistance.
+
+## New Relic Browser Agent Events
+
+This site uses [New Relic browser monitoring](https://docs.newrelic.com/docs/browser/browser-monitoring/getting-started/introduction-browser-monitoring)
+to track specific events on the site.
+
+### Event data
+
+these attributes are attached to each action.
+
+| attribute| definition     |
+|----------|----------------|
+| `path`   |the path requested for that url |
+| `title`  | title of page                |
+| `locale` | the language selected for that page |
+| `mode`   | "dark" or "light" mode of the UI    |
+
+### Action Name
+
+|ActionName |Action Trigger|
+|-------|------------------|
+|`404_redirect`| occurs when a specified URL is redirected to a 404 page|
+|`swiftypeSearch_input`| occurs when a user inputs a search into the global search bar|
+|`swiftypeSearchResult_click`| occurs when a search result is clicked |
+|`createAnIssue_click`| occurs when the create issue button is clicked|
+|`editThisPage_click`| occurs when edit page button is clicked |
+|`feedback_click`| occurs when the yes / no feedback buttons are clicked|
+|`copyCodeBlock_click`| occurs when the copy code block button is clicked|
+|`hash_request`| occurs when a page header link that contains a `#` is clicked|
+|`externalLink_click`| occurs when a external link is clicked|
+
+## Tessen Events
+
+Tessen is New Relic’s JavaScript library for tracking and distributing data about events within the New Relic
+One platform and external sites (such as [newrelic.com](https://newrelic.com/) or [docs.newrelic.com](https://docs.newrelic.com))
+to third-party and database endpoints via the Segment.io API.
+
+### Event data
+
+|ActionName| Action Trigger|
+|----------|---------------|
+`TDOC_DocPageLinkClick_stitchedPathLinkClick` |occurs when a user clicks on a button deemed a "stitched path" |
+`TDOC_DocPageView_docView`| occurs when a docs page is viewed|
+
+## Google Analytics
+
+### Event data
+
+Google Analytics is used for general site analytics e.g. sessions, page views, etc as well as tracks several event actions.
+
+|ActionName| Action Trigger|
+|----------|---------------|
+|`copyCodeBlock_click`| occurs when the copy code block is clicked|
+|`externalLink_click` | occurs when a external link is clicked|
+
+### Additional Properties
+
+|name| definition|
+|-----|----------|
+|`path`| the path requested for that url|
+|`searchTerm`|search input|
+|`totalResults`|count of the number of results from the swiftype search|
+|`href`| full href value for either external links|
+|`title`| title of page|
+|`component`|component where this action is taking place|
+|`feedback`|"positive" or "negative"|
+|`modified`|whether the code was modified or not in the codeblock|
+|`hash`| hash value attached to path|
+|`locale`| the language selected for that page|
+|`mode`| "dark" or "light"|
