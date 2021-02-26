@@ -13,7 +13,7 @@
 
 <!-- tocstop -->
 
-This page outlines the event data and instrumentation approach for the Docs Site. There several different ways to view this data
+This page outlines the event data and instrumentation approach for the Docs Site. There are several different ways to view this data
 to track site behavior and other site analytics. If you work for New Relic and have questions on how this data is used,
 where it's available in NR1 Dashboards or Amplitude or GA, please reach out the Developer Enablement help channel in Slack for assistance.
 
