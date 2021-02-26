@@ -73,7 +73,7 @@ Google Analytics is used for general site analytics e.g. sessions, page views, e
 
 ### Additional Properties
 
-|name| definition|
+|Name| Definition|
 |-----|----------|
 |`path`| the path requested for that url|
 |`searchTerm`|search input|
