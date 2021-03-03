@@ -226,10 +226,10 @@ The Docs site has JSON data endpoints that can be used however you see fit. Thes
 
 What's new announcements highlight new product features in the New Relic One Platform.
 
-https://docs-preview.newrelic.com/api/nr1/content/nr1-announcements.json
+https://docs.newrelic.com/api/nr1/content/nr1-announcements.json
 
 > This endpoint can be used to fetch the entire NR1 announcement.
 
-https://docs-preview.newrelic.com/api/nr1/content/nr1-announcements/ids.json
+https://docs.newrelic.com/api/nr1/content/nr1-announcements/ids.json
 
 > This endpoint can be used to fetch just the ID of the NR1 announcement.
