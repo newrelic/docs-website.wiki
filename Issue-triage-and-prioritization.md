@@ -31,7 +31,8 @@ and severity of the defect. Priority signifies the importance or urgency of fixi
 
 ### Priority 1️⃣ issue classification
 
-`Severity:`** CRITICAL**
+`Severity:`**CRITICAL**
+
 `Resolution:`** ASAP**
 
 
