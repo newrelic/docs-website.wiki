@@ -19,7 +19,7 @@ and report an issue.
 
 Please check for existing issues that may relate to your problem prior to creating a new one.
 
-### Triage
+### Issue Triage
 
 We actively triage issues and ensure they are prioritized based on a simple priority ranking system. 
 This done on a weekly basis.
