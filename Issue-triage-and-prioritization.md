@@ -31,8 +31,8 @@ and severity of the defect. Priority signifies the importance or urgency of fixi
 
 ### 1️⃣ P1 issue classification
 
-`Severity:` CRITICAL
-`Resolution:` ASAP
+`Severity:`** CRITICAL**
+`Resolution:`** ASAP**
 
 
 * A complete site outage or loss of service.
@@ -45,8 +45,8 @@ and severity of the defect. Priority signifies the importance or urgency of fixi
 
 ## 2️⃣ P2 issue classification
 
-`Severity:` MAJOR
-`Resolution:` Within the current sprint
+`Severity:` **MAJOR**
+`Resolution:` **Within the current sprint**
 
 * A loss in some functionality that has a significant business impact or user impact.
 
@@ -54,8 +54,8 @@ and severity of the defect. Priority signifies the importance or urgency of fixi
 
 ## 3️⃣ P3 issue classification
 
-`Severity:` MINOR
-`Resolution:` Sometime in the future as part of sustaining work.
+`Severity:` **MINOR**
+`Resolution:` **In the future as part of sustaining work**
 
 * A lack in functionality that has a little to no business impact.
 
