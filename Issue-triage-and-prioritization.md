@@ -29,7 +29,7 @@ This done on a weekly basis.
 `Priority` is about prioritizing a defect based on business needs
 and severity of the defect. Priority signifies the importance or urgency of fixing a defect.
 
-### 1️⃣ P1 issue classification
+### P1️⃣ issue classification
 
 `Severity:`** CRITICAL**
 `Resolution:`** ASAP**
@@ -43,7 +43,7 @@ and severity of the defect. Priority signifies the importance or urgency of fixi
 
 * A high priority escalation from the New Relic Executive Team.
 
-## 2️⃣ P2 issue classification
+## P2️⃣ issue classification
 
 `Severity:` **MAJOR**
 `Resolution:` **Within the current sprint**
@@ -52,7 +52,7 @@ and severity of the defect. Priority signifies the importance or urgency of fixi
 
 * A major UI issue that has a work around, but the work around is less than optimal.
 
-## 3️⃣ P3 issue classification
+## P3️⃣ issue classification
 
 `Severity:` **MINOR**
 `Resolution:` **In the future as part of sustaining work**
