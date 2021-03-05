@@ -45,3 +45,11 @@ The following steps are for on-call engineers working at New Relic:
 3. If there is not an ongoing incident, start one by following the steps in the [Incident Commander Runbook](https://docs.google.com/document/d/1EfAQi74h1bONoiqgJ3BtJH2ZE7TuUorLGJPbS0IBsAI/edit).
 4. Refer to the [**_troubleshooting dashboard_**](https://staging.one.nr/0e1wZmDZQ6P) to get an idea for what could be going on.
 5. Look at the [recent deployments](https://github.com/newrelic/docs-website/pulls?q=is%3Apr+is%3Aclosed+base%3Amain) to production to identify a PR that can be reverted.
+
+## Common Issues
+
+### Build Failing
+```
+TypeError:Cannot read property 'slug' of undefined
+```
+If you run into this error, it is likely the generic error coming from Gatsby ([#1164](https://github.com/newrelic/docs-website/issues/1164)). The solution to this is to "reset" the cache by making an update to one of the `gatsby-` files.
