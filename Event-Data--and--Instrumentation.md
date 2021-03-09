@@ -92,3 +92,14 @@ Google Analytics is used for general site analytics e.g. sessions, page views, e
 |`hash`| hash value attached to path|
 |`locale`| the language selected for that page|
 |`mode`| "dark" or "light"|
+
+### Tracking Country specific sites
+
+The Docs Site stores localized country specific files found in the [i18n directory](https://github.com/newrelic/docs-website/tree/develop/src/i18n). These files make up the site content for a language specific version of the Docs Site.
+
+To track the traffic to these pages you can do the Following in GA.
+
+> Click on + Add Segment 
+> + NEW Segment
+> Conditions
+> Select all Pages contain docs/{country_code/
