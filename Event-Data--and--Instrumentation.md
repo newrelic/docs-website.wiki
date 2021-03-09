@@ -100,6 +100,6 @@ The Docs Site stores localized country specific files found in the [i18n directo
 To track the traffic to these pages you can do the Following in GA.
 
 1. Click on + Add Segment 
-2. + NEW Segment
-3. Conditions
-4. Select all Pages contain docs/{country_code/
+2. Select NEW Segment
+3. Set your Conditions
+4. Select all Pages for docs/{country_code/
