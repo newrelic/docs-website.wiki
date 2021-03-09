@@ -10,6 +10,7 @@
   - [Google Analytics](#google-analytics)
     - [Event data](#event-data-2)
     - [Additional Properties](#additional-properties)
+    - [Tracking Country specific sites](#tracking-country-specific-sites)
 
 <!-- tocstop -->
 
@@ -99,7 +100,7 @@ The Docs Site stores localized country specific files found in the [i18n directo
 
 To track the traffic to these pages you can do the Following in GA.
 
-1. Click on + Add Segment 
+1. Click on + Add Segment
 2. Select NEW Segment
 3. Set your Conditions
 4. Select all Pages for docs/{country_code/
