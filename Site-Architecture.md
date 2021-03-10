@@ -233,3 +233,9 @@ https://docs.newrelic.com/api/nr1/content/nr1-announcements.json
 https://docs.newrelic.com/api/nr1/content/nr1-announcements/ids.json
 
 > This endpoint can be used to fetch just the ID of the NR1 announcement.
+
+### Agent release notes 
+
+https://docs.newrelic.com/api/agent-release-notes.json
+
+> this endpoint returns all agent release notes.
