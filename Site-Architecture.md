@@ -20,6 +20,7 @@
   - [Validate Pull Request](#validate-pull-request)
 - [✨ "Docs as a Service" JSON endpoints](#-docs-as-a-service-json-endpoints)
   - [What's New NR1 Announcements](#whats-new-nr1-announcements)
+  - [Agent Release Notes](#agent-release-notes)
 
 ## 🥞 Stack
 
