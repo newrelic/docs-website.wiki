@@ -1,26 +1,26 @@
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
-- [🥞 Stack](#-stack)
-- [🎸 JAMstack](#-jamstack)
-  - [🛠 Tools](#-tools)
-  - [🔌 Gatsby plugins](#-gatsby-plugins)
-  - [🎨 Gatsby theme](#-gatsby-theme)
-  - [🌐 Hosting and deployment](#-hosting-and-deployment)
-- [🖥 Local development](#-local-development)
-- [🗂 Directory structure](#-directory-structure)
-- [🤖 Github actions](#-github-actions)
-  - [Build and cache site](#build-and-cache-site)
-  - [Build with Swiftype content](#build-with-swiftype-content)
-  - [Add slugs to translation queue](#add-slugs-to-translation-queue)
-  - [Send content to be translated](#send-content-to-be-translated)
-  - [Check status of translation jobs](#check-status-of-translation-jobs)
-  - [Release](#release)
-  - [Sync data dictionary](#sync-data-dictionary)
-  - [Validate Pull Request](#validate-pull-request)
-- [✨ "Docs as a Service" JSON endpoints](#-docs-as-a-service-json-endpoints)
-  - [What's New NR1 Announcements](#whats-new-nr1-announcements)
-  - [Agent Release Notes](#agent-release-notes)
+  - [🥞 Stack](#-stack)
+    - [🎸 JAMstack](#-jamstack)
+    - [🛠 Tools](#-tools)
+    - [🔌 Gatsby plugins](#-gatsby-plugins)
+    - [🎨 Gatsby theme](#-gatsby-theme)
+    - [🌐 Hosting and deployment](#-hosting-and-deployment)
+  - [🖥 Local development](#-local-development)
+  - [🗂 Directory structure](#-directory-structure)
+  - [🤖 Github actions](#-github-actions)
+    - [Build and cache site](#build-and-cache-site)
+    - [Build with Swiftype content](#build-with-swiftype-content)
+    - [Add slugs to translation queue](#add-slugs-to-translation-queue)
+    - [Send content to be translated](#send-content-to-be-translated)
+    - [Check status of translation jobs](#check-status-of-translation-jobs)
+    - [Release](#release)
+    - [Sync data dictionary](#sync-data-dictionary)
+    - [Validate Pull Request](#validate-pull-request)
+  - [✨ "Docs as a Service" JSON and XML endpoints](#-docs-as-a-service-json-and-xml-endpoints)
+    - [Release Notes RSS Feed](#release-notes-rss-feed)
+    - [What's New NR1 Announcements](#whats-new-nr1-announcements)
 
 ## 🥞 Stack
 
@@ -219,9 +219,15 @@ Syncs the attribute definition data from the repository to the data dictionary s
 
 Builds the site, runs a test suite, and lints the code. This is run on every pull request and is used as an automated way to check if a pull request is "passing".
 
-## ✨ "Docs as a Service" JSON endpoints
+## ✨ "Docs as a Service" JSON and XML endpoints
 
-The Docs site has JSON data endpoints that can be used however you see fit. These endpoints serve up docs content in a standard easy to use format.
+The Docs site has JSON and XML data endpoints that can be used however you see fit. These endpoints serve up docs content in a standard easy to use format.
+
+### Release Notes RSS Feed
+
+All Agents have an XML endpoint that can be used for RSS readers to fetch release notes data.
+
+https://docs.newrelic.com/docs/release-notes/agent-release-notes/c-sdk-release-notes/feed.xml
 
 ### What's New NR1 Announcements
 
@@ -234,9 +240,3 @@ https://docs.newrelic.com/api/nr1/content/nr1-announcements.json
 https://docs.newrelic.com/api/nr1/content/nr1-announcements/ids.json
 
 > This endpoint can be used to fetch just the ID of the NR1 announcement.
-
-### Agent release notes 
-
-https://docs.newrelic.com/api/agent-release-notes.json
-
-> this endpoint returns all agent release notes.
