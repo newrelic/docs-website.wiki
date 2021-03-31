@@ -227,7 +227,11 @@ The Docs site has JSON and XML data endpoints that can be used however you see f
 
 All Agents have an XML endpoint that can be used for RSS readers to fetch release notes data.
 
-https://docs.newrelic.com/docs/release-notes/agent-release-notes/c-sdk-release-notes/feed.xml
+[Example xml endpoint](https://docs.newrelic.com/docs/release-notes/new-relic-browser-release-notes/browser-agent-release-notes/feed.xml)
+
+https://docs.newrelic.com/docs/release-notes/agent-release-notes/{agent_type}/feed.xml
+
+> These endpoints can be used to fetch all release notes for an agent type.
 
 ### What's New NR1 Announcements
 
