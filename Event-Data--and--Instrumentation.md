@@ -53,6 +53,7 @@ these attributes are attached to each action.
 |`copyCodeBlock_click`| occurs when the copy code block button is clicked|
 |`hash_request`| occurs when a page header link that contains a `#` is clicked|
 |`externalLink_click`| occurs when a external link is clicked|
+|`cookieConsent`| occurs when user clicks `No` in cookie consent dialog |
 
 ## Tessen Events
 
@@ -68,15 +69,17 @@ to third-party and database endpoints via the Segment.io API.
 `TDOC_DocPageView_docView`| occurs when a docs page is viewed|
 
 ## Google Analytics
+When a user has not agreed to cookie consent (either by selecting No or not selecting anything), Google Analytics is used to anonymously track basic analytics like page views, sessions, etc. If a user has agreed to cookie consent, Tessen data is forwarded from Segment to the same Google Analytics account.
 
 ### Event data
 
-Google Analytics is used for general site analytics e.g. sessions, page views, etc as well as tracks several event actions.
+Google Analytics is used for general site analytics e.g. sessions, page views, etc as well as tracks several event actions. Any Tessen event data is also sent to Google Analytics.
 
-|ActionName| Action Trigger|
-|----------|---------------|
-|`copyCodeBlock_click`| occurs when the copy code block is clicked|
-|`externalLink_click` | occurs when a external link is clicked|
+In addition to Tessen event data, Google Analytics event data also includes:
+
+|Category| Action Trigger|
+|----------|-------------|
+`cookie_consent` |occurs when a user selects `No` in cookie consent dialog. The event action is named `opt_out`. |
 
 ### Additional Properties
 
