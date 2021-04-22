@@ -14,7 +14,7 @@
 
 <!-- tocstop -->
 
-![Docs-Analytics-Flow](https://user-images.githubusercontent.com/2952843/115321819-7ac6f880-a139-11eb-84e3-dd15710faa01.png)
+![docs-analytics](https://user-images.githubusercontent.com/2952843/115787443-0e393d00-a377-11eb-9c7f-31e8d21871ae.png)
 
 This page outlines the event data and instrumentation approach for the Docs Site. There are several different ways to view this data
 to track site behavior and other site analytics. If you work for New Relic and have questions on how this data is used,
