@@ -233,6 +233,18 @@ https://docs.newrelic.com/docs/release-notes/agent-release-notes/{agent_type}/fe
 
 > These endpoints can be used to fetch all release notes for an agent type.
 
+### Security Bulletins RSS Feed
+
+All security bulletin content is available in an RSS feed:
+
+https://docs.newrelic.com/docs/security/new-relic-security/security-bulletins/feed.xml
+
+### What's New RSS Feed
+
+All What's New content in `src/content/whats-new` is available in an RSS feed:
+
+https://docs.newrelic.com/whats-new/feed.xml
+
 ### What's New NR1 Announcements
 
 What's new announcements highlight new product features in the New Relic One Platform.
