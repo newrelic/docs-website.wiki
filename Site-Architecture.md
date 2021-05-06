@@ -20,6 +20,8 @@
     - [Validate Pull Request](#validate-pull-request)
   - [✨ "Docs as a Service" JSON and XML endpoints](#-docs-as-a-service-json-and-xml-endpoints)
     - [Release Notes RSS Feed](#release-notes-rss-feed)
+    - [Security Bulletins RSS Feed](#security-bulletins-rss-feed)
+    - [What's New RSS Feed](#whats-new-rss-feed)
     - [What's New NR1 Announcements](#whats-new-nr1-announcements)
 
 ## 🥞 Stack
@@ -241,7 +243,7 @@ https://docs.newrelic.com/docs/security/new-relic-security/security-bulletins/fe
 
 ### What's New RSS Feed
 
-All What's New content in `src/content/whats-new` is available in an RSS feed:
+All What's New content in `src/content/whats-new` is available in an RSS feed.
 
 https://docs.newrelic.com/whats-new/feed.xml
 
