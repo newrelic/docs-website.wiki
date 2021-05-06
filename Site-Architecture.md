@@ -237,9 +237,11 @@ https://docs.newrelic.com/docs/release-notes/agent-release-notes/{agent_type}/fe
 
 ### Security Bulletins RSS Feed
 
-All security bulletin content is available in an RSS feed:
+All security bulletin content is available in an RSS feed.
 
 https://docs.newrelic.com/docs/security/new-relic-security/security-bulletins/feed.xml
+
+> This endpoint can be used to fetch all security bulletins.
 
 ### What's New RSS Feed
 
