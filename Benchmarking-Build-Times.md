@@ -26,8 +26,13 @@ We currently have the following enabled on all sites:
 Other FF's that may help:
 * PARALLEL_SOURCING
   * **Note:** The site failed to build when I tried this, maybe something to do with the order our plugins execute?
+* GATSBY_EXPERIMENTAL_QUERY_CONCURRENCY
+* GATSBY_CPU_COUNT
 
+# Other Options
 
+Writing code to only choose a subset of pages when developing
+ - https://www.gatsbyjs.com/docs/how-to/performance/improving-build-performance/#improving-develop-times
 
 # Tracing with Gatsby
 ## Jaeger
