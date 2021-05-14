@@ -81,3 +81,6 @@ Here's the initial run for `gatsby develop` on the Docs site as an example:
 ## New Relic Trace API
 
 This is another option for visualising traces, though would take some work to implement as it's not easy to export data directly from Jaeger and needs reformatting to send to NR. NR accepts `Zipkin` formatted traces but I couldn't get this working right away so would need further exploration.
+
+**Update:** There is an Early Access for Open Telemetry Native Support that would allow us to use Jaeger format, i've asked about getting added as this would be the ideal solution
+ - https://docs.newrelic.com/whats-new/2021/04/native-support-opentelemetry/
