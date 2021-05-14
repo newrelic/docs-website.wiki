@@ -222,7 +222,7 @@ Syncs the attribute definition data from the repository to the data dictionary s
 
 Builds the site, runs a test suite, and lints the code. This is run on every pull request and is used as an automated way to check if a pull request is "passing".
 
-## Content Translation workflow
+## 🏗️ Content Translation workflow
 
 Below is a high level explanation of the docs site translation workflow. If you need further
 details on this flow, and work for New Relic, please contact the Developer Enablement team.
