@@ -1,19 +1,29 @@
-# Current Build Times (gatsby develop)
+# Current Build Times
 
 I've performed 5 tests for each site and documented them [in this spreadsheet](https://docs.google.com/spreadsheets/d/1HNw356KR3nfJSqnMHYESnq0cgZaN9p72NBgGe9fznWY/edit?usp=sharing). For each one I ran `gatsby clean && gatsby develop` and averaged the times:
 
 ## Docs Site 
-### Gatsby v3.3.1
-* **Total Build Time** - `764.67s`
+### gatsby develop
+#### Gatsby v3.3.1
+* **Total Build Time** - `3,878.12s`
 * Long Processes
   * **source and transform nodes** - `312.03`
   * **Building development bundle** - `62.65`
   * **createPages** - `27.53`
 
-### Gatsby v3.5.0
+#### Gatsby v3.5.0
 
 To Do
-
+### yarn build:production
+* **Total Build Time** - 
+* Long Processes
+  * **run page queries** - 
+  * **source and transform nodes** - 
+  * **Building production JavaScript and CSS bundles** - 
+  * **Building static HTML for pages** - 
+  * **onPostBuild** - 
+  * **createPages** - 
+  * **createPagesStatefully** -
 # Gatsby Feature Flags
 
 We currently have the following enabled on all sites:
