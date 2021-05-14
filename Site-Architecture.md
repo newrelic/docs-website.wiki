@@ -229,14 +229,11 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 - 😀 A PR is opened with a MDX file that contains a translate flag
 - 😀 The PR is merged into the main branch
- \
   - 🤖 A Github action is run to save the file to a queue
   - 🤖 Once per week, a Github action runs to send the files to our translation vendor
   - 🤖 Once per day, a Github action checks the status of open translation jobs
   - 🤖 If a job is complete, a Github action makes a PR with the new content
- /
 - 😀 The PR is reviewed and merged into main
- \
   - 🤖 The new translated content is automatically deployed
 
 ## ✨ "Docs as a Service" JSON and XML endpoints
