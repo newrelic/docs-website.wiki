@@ -18,7 +18,7 @@
     - [Release](#release)
     - [Sync data dictionary](#sync-data-dictionary)
     - [Validate Pull Request](#validate-pull-request)
-  - [🏗️ Content Translation workflow](#️-content-translation-workflow)
+  - [✅ Content Translation workflow](#-content-translation-workflow)
   - [✨ "Docs as a Service" JSON and XML endpoints](#-docs-as-a-service-json-and-xml-endpoints)
     - [Release Notes RSS Feed](#release-notes-rss-feed)
     - [Security Bulletins RSS Feed](#security-bulletins-rss-feed)
@@ -222,18 +222,21 @@ Syncs the attribute definition data from the repository to the data dictionary s
 
 Builds the site, runs a test suite, and lints the code. This is run on every pull request and is used as an automated way to check if a pull request is "passing".
 
-## 🏗️ Content Translation workflow
+## ✅ Content Translation workflow
 
 Below is a high level explanation of the docs site translation workflow. If you need further
 details on this flow, and work for New Relic, please contact the Developer Enablement team.
 
 - 😀 A PR is opened with a MDX file that contains a translate flag
 - 😀 The PR is merged into the main branch
+ \
   - 🤖 A Github action is run to save the file to a queue
   - 🤖 Once per week, a Github action runs to send the files to our translation vendor
   - 🤖 Once per day, a Github action checks the status of open translation jobs
   - 🤖 If a job is complete, a Github action makes a PR with the new content
+ /
 - 😀 The PR is reviewed and merged into main
+ \
   - 🤖 The new translated content is automatically deployed
 
 ## ✨ "Docs as a Service" JSON and XML endpoints
