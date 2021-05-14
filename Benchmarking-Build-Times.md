@@ -34,6 +34,13 @@ Other FF's that may help:
 Writing code to only choose a subset of pages when developing
  - https://www.gatsbyjs.com/docs/how-to/performance/improving-build-performance/#improving-develop-times
 
+## New Relic Trace API
+
+This is another option for visualising traces, though would take some work to implement as it's not easy to export data directly from Jaeger and needs reformatting to send to NR. NR accepts `Zipkin` formatted traces but I couldn't get this working right away so would need further exploration.
+
+**Update:** There is an Early Access for Open Telemetry Native Support that would allow us to use Jaeger format, i've asked about getting added as this would be the ideal solution
+ - https://docs.newrelic.com/whats-new/2021/04/native-support-opentelemetry/
+
 # Tracing with Gatsby
 ## Jaeger
 Gatsby gives the option of adding Tracing to the `develop` and `build` commands, so i've setup an example using [Jaeger and Docker](https://www.gatsbyjs.com/docs/performance-tracing/#local-jaeger-with-docker) with the following setup:
@@ -78,9 +85,4 @@ const options = {
 Here's the initial run for `gatsby develop` on the Docs site as an example:
 ![Screenshot 12-05-2021 14-18-20](https://user-images.githubusercontent.com/17122543/117981500-fa0cae00-b32c-11eb-84fd-e9bfbf3c5726.png)
 
-## New Relic Trace API
 
-This is another option for visualising traces, though would take some work to implement as it's not easy to export data directly from Jaeger and needs reformatting to send to NR. NR accepts `Zipkin` formatted traces but I couldn't get this working right away so would need further exploration.
-
-**Update:** There is an Early Access for Open Telemetry Native Support that would allow us to use Jaeger format, i've asked about getting added as this would be the ideal solution
- - https://docs.newrelic.com/whats-new/2021/04/native-support-opentelemetry/
