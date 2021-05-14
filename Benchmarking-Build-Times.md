@@ -6,7 +6,6 @@ I've performed 5 tests for each site and documented them [in this spreadsheet](h
 ### Gatsby v3.3.1
 * **Total Build Time** - `764.67s`
 * Long Processes
-  * **bootstrap** - `350.91`
   * **source and transform nodes** - `312.03`
   * **Building development bundle** - `62.65`
   * **createPages** - `27.53`
