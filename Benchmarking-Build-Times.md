@@ -15,15 +15,17 @@ I've performed 5 tests for each site and documented them [in this spreadsheet](h
 
 To Do
 ### yarn build:production
-* **Total Build Time** - 
+* **Total Build Time** - `3,695.44s`
 * Long Processes
-  * **run page queries** - 
-  * **source and transform nodes** - 
-  * **Building production JavaScript and CSS bundles** - 
-  * **Building static HTML for pages** - 
-  * **onPostBuild** - 
-  * **createPages** - 
-  * **createPagesStatefully** -
+  * **run page queries** - `2,605.72s - 8248/8248 3.01/s`
+  * **source and transform nodes** - `533.06s`
+  * **Building static HTML for pages** - `231.41s`
+  * **Building production JavaScript and CSS bundles** - `121.99s`
+  * **onPostBuild** - `66.93s`
+  * **Building HTML renderer** - `36.47s`
+  * **createPages** - `34.21s`
+  * **createPagesStatefully** - `18.23s`
+
 # Gatsby Feature Flags
 
 We currently have the following enabled on all sites:
