@@ -27,7 +27,7 @@
 
 ## 🥞 Stack
 
-At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [React](https://reactjs.org/) and [MDX](https://mdxjs.com/). It uses [Gatsby](https://www.gatsbyjs.com/) as a static site generator and is hosted on [AWS Amplify](https://aws.amazon.com/amplify/).
+At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [React](https://reactjs.org/) and [MDX](https://mdxjs.com/). It uses [Gatsby](https://www.gatsbyjs.com/) as a static site generator and is hosted on [Gatsby Cloud][Gatsby Cloud Product].
 
 ### 🎸 JAMstack
 
@@ -46,7 +46,7 @@ At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [R
 | [GraphQL](https://graphql.org/) | Querying content within the site |
 | [Emotion](/docs/introduction) | CSS in JS (styles) |
 | [Github Actions](https://github.com/features/actions) | Task automation ([see below](#-github-actions)) |
-| [AWS Amplify](https://aws.amazon.com/amplify/) | Hosting & deployments ([see below](#-hosting-and-deployment)) |
+| [Gatsby Cloud][Gatsby Cloud Product] | Hosting & deployments ([see below](#-hosting-and-deployment)) |
 | [Yarn](https://yarnpkg.com/) | Package management & task runner |
 
 ### 🔌 Gatsby plugins
@@ -61,15 +61,15 @@ New Relic has developed a [Gatsby theme](https://www.gatsbyjs.com/docs/themes/) 
 
 ### 🌐 Hosting and deployment
 
-The site is currently hosted on [AWS Amplify](https://aws.amazon.com/amplify/) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Amplify will:
+The site is currently hosted on [Gatsby Cloud][Gatsby Cloud Product] (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Gatsby Cloud will:
 
 1. Build the site by running `yarn build:production`.
 2. If the build succeeds, deploy the new version.
 3. If the build fails, do keep the previous version deployed.
 
-Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found in the "checks" tab for the pull request.
+Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found in the "checks" tab for the pull request, or as a comment on the PR from the Gatsby integration.
 
-For more information about our CD settings, check out the [`amplify.yml`](https://github.com/newrelic/docs-website/blob/develop/amplify.yml) file. For information about other CI processes, see [Github actions](#-github-actions) below.
+For information about other CI processes, see [Github actions](#-github-actions) below.
 
 ## 🖥 Local development
 
@@ -158,7 +158,7 @@ _NOTE: The translated-related jobs are documented further in an internal documen
 | - | - |
 | [`build-cache.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-cache.yml) | New code pushed to `develop` |
 
-Since Amplify does not always accurately communicate the success of PR builds ([aws-amplify/amplify-console#550](https://github.com/aws-amplify/amplify-console/issues/550)), we run our own build of the site. This will be run when a new pull request is made and is required to pass before new code can be merged into `develop`.
+A build will be run when a new pull request is made and is required to pass before new code can be merged into `develop`.
 
 ### Build with Swiftype content
 
@@ -275,3 +275,7 @@ https://docs.newrelic.com/api/nr1/content/nr1-announcements.json
 https://docs.newrelic.com/api/nr1/content/nr1-announcements/ids.json
 
 > This endpoint can be used to fetch just the ID of the NR1 announcement.
+
+[//]: # (Link References)  
+
+[Gatsby Cloud Product]: https://www.gatsbyjs.com/products/cloud/ "Gatsby Cloud Product"
