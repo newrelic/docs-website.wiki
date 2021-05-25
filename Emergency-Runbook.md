@@ -1,4 +1,4 @@
-This site is hosted on [AWS Amplify](https://aws.amazon.com/amplify/) and is maintained / supported by New Relic's [_Developer Experience_](https://github.com/orgs/newrelic/teams/developer-experience) team. If you have any questions or comments, feel free to [create an issue](https://github.com/newrelic/docs-website/issues/new/choose) or reach out to us at [devexperience@newrelic.com](mailto:devexperience@newrelic.com).
+This site is hosted on [Gatsby Cloud][Gatsby Cloud Product] and is maintained / supported by New Relic's [Developer Enablement][Developer Enablement Github Team] team. If you have any questions or comments, feel free to [create an issue](https://github.com/newrelic/docs-website/issues/new/choose) or reach out to us at <developer-enablement@newrelic.com>.
 
 # Helpful links
 * [Troubleshooting dashboard](https://staging.one.nr/0e1wZmDZQ6P)
@@ -19,15 +19,15 @@ This site is hosted on [AWS Amplify](https://aws.amazon.com/amplify/) and is mai
 ## Rollback a release
 If the site is not loading, or a piece of functionality is broken, you may will likely need to rollback to a stable release using the following steps. There are two ways to rollback a release:
 
-### Via Amplify
-If you are an engineer who has access to the Amplify console, the following steps will be the fastest way to rollback a release:
-1. Log into the Amplify console via nr-prod okta.
-2. Select the `developer-webiste` app.
-3. Under `Frontend environments`, select `main`.
-4. Click the `View build history` button to see the previous builds that have run.
-5. Find the appropriate build and click `Build #xxx` to select it.
-6. Click `Redeploy this version` to initiate a validation & deployment.
-7. Notify the engineering team so that the issue which caused the rollback can be addressed.
+### Via Gatsby Cloud
+If you are an engineer who has access to the Gatsby Cloud UI, the following steps will be the fastest way to rollback a release:
+
+1. Log into Gatsby Cloud using your GitHub login. 
+2. Select the `opensource-website` site, main branch.
+3. Click the `View production history` button to see all the previous builds that have run.
+4. ind the appropriate build corresponding to the release you located from the repo releases. This is the build to roll back to. Click `Publish` to select that build for deployment.
+5. That should produce a pop up. Uncheck `Disable automatic deploys` and click `Publish`.
+6. Notify the hero in [#help-deven-websites][Help Deven Websites] of the rollback so we can address the underlying issue.
 
 ### Via Github
 If you do not have access to Amplify, you can perform a rollback using Github:
@@ -53,3 +53,10 @@ The following steps are for on-call engineers working at New Relic:
 TypeError:Cannot read property 'slug' of undefined
 ```
 If you run into this error, it is likely the generic error coming from Gatsby ([#1164](https://github.com/newrelic/docs-website/issues/1164)). The solution to this is to "reset" the cache by making an update to one of the `gatsby-` files.
+
+[//]: # (Link References)  
+
+[Gatsby Cloud Product]: https://www.gatsbyjs.com/products/cloud/ "Gatsby Cloud"  
+[Developer Enablement Email]: developer-enablement@newrelic.com "Developer Enablement Email"  
+[Developer Enablement Github Team]: https://github.com/orgs/newrelic/teams/developer-enablement "Developer Enablement Github Team"  
+[Help Deven Websites]: https://newrelic.slack.com/archives/C01R2TB8BUZ "#help-deven-websites slack channel"
