@@ -8,10 +8,12 @@
     - [Browser Instrumentation Example](#browser-instrumentation-example)
   - [Tessen Events](#tessen-events)
     - [Event data](#event-data-1)
+    - [Tessen Instrumentation Example](#tessen-instrumentation-example)
   - [Google Analytics](#google-analytics)
     - [Event data](#event-data-2)
     - [Additional Properties](#additional-properties)
     - [Tracking Country specific sites](#tracking-country-specific-sites)
+  - [Testing Locally](#testing-locally)
 
 <!-- tocstop -->
 
@@ -62,8 +64,10 @@ The `gatsby-theme-newrelic` module includes hooks that wrap the `browser.addPage
  - [useIntrumentedData](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#useinstrumenteddata)
  - [useInstrumentedHandler](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#useinstrumentedhandler)
 
-On the page you want to add a page action, simply import using:
- - `import { useIntrumentedData, useInstrumentedHandler } from '@newrelic/gatsby-theme-newrelic';
+In the component you want to add a page action, simply import using:
+```
+import { useIntrumentedData, useInstrumentedHandler } from '@newrelic/gatsby-theme-newrelic';
+```
 
 ## Tessen Events
 
@@ -77,6 +81,42 @@ to third-party and database endpoints via the Segment.io API.
 |----------|---------------|
 `TDOC_DocPageLinkClick_stitchedPathLinkClick` |occurs when a user clicks on a button deemed a "stitched path" |
 `TDOC_DocPageView_docView`| occurs when a docs page is viewed|
+
+### Tessen Instrumentation Example
+The `gatsby-theme-newrelic` module includes a [useTessen](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#usetessen).
+
+In the component you want to add a page action, simply import using:
+```js
+import { useTessen } from '@newrelic/gatsby-theme-newrelic';
+```
+Within your components scope:
+
+```js
+const CustomComponent = () => {
+  const tessen = useTessen();
+```
+
+Then use the hooks `track()` function and set an `eventName`, `actionName` and `attributes` as required. You can perform this any callback function, for example `onClick()`:
+
+```js
+onClick={(e) => {
+    tessen.track('eventName', `actionName`, {
+        attribute1: e.target.value,
+    });
+}}
+```
+
+#### Debugging
+
+To make sure Tessen is working correctly, you can alter the debug level either in your script or in your Browsers DevTools Console:
+```bash
+> window.Tessen.debugLevel(2)
+tessen.min-1.3.0.js:202 Set debug level to 2 (verbose)
+< 2
+```
+
+When you perform actions instrumented by Tessen, they should now log to the console.
+
 
 ## Google Analytics
 When a user has not agreed to cookie consent (either by selecting No or not selecting anything), Google Analytics is used to anonymously track basic analytics like page views, sessions, etc. If a user has agreed to cookie consent, Tessen data is forwarded from Segment to the same Google Analytics account.
@@ -117,3 +157,13 @@ To track the traffic to these pages you can do the Following in GA.
 2. Select NEW Segment
 3. Set your Conditions
 4. Select all Pages for docs/{country_code/
+
+## Testing Locally
+
+New Relic Browser monitoring is instrumented using the [gatsby-plugin-newrelic](https://github.com/newrelic/gatsby-plugin-newrelic). The only requirement to test Tessen and Browser instrumentation locally, is that the `GATSBY_NEWRELIC_ENV` is set to match one of the configuration options in [gatsby-config.js](https://github.com/newrelic/docs-website/blob/b40f01cdf2feb98b490c41f7a16fbcbefcd5a3a5/gatsby-config.js#L178). 
+
+For the Docs site, you can use the following command:
+
+```bash
+GATSBY_NEWRELIC_ENV=staging yarn develop
+```
