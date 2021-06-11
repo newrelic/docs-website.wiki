@@ -5,6 +5,7 @@
   - [New Relic Browser Agent Events](#new-relic-browser-agent-events)
     - [Event data](#event-data)
     - [Action Name](#action-name)
+    - [Browser Instrumentation Example](#browser-instrumentation-example)
   - [Tessen Events](#tessen-events)
     - [Event data](#event-data-1)
   - [Google Analytics](#google-analytics)
@@ -54,6 +55,15 @@ these attributes are attached to each action.
 |`hash_request`| occurs when a page header link that contains a `#` is clicked|
 |`externalLink_click`| occurs when a external link is clicked|
 |`cookieConsent`| occurs when user clicks `No` in cookie consent dialog |
+
+### Browser Instrumentation Example
+
+The `gatsby-theme-newrelic` module includes hooks that wrap the `browser.addPageAction()` api. You can see an example of how they are implemented here:
+ - [useIntrumentedData](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#useinstrumenteddata)
+ - [useInstrumentedHandler](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#useinstrumentedhandler)
+
+On the page you want to add a page action, simply import using:
+ - `import { useIntrumentedData, useInstrumentedHandler } from '@newrelic/gatsby-theme-newrelic';
 
 ## Tessen Events
 
