@@ -81,6 +81,8 @@ to third-party and database endpoints via the Segment.io API.
 |----------|---------------|
 `TDOC_DocPageLinkClick_stitchedPathLinkClick` |occurs when a user clicks on a button deemed a "stitched path" |
 `TDOC_DocPageView_docView`| occurs when a docs page is viewed|
+`TDOC_PositiveFeedbackClick_feedbackThumbClick` |occurs when a user clicks on a positive feedback button |
+`TDOC_NegativeFeedbackClick_feedbackThumbClick` |occurs when a user clicks on a negative feedback button |
 
 ### Tessen Instrumentation Example
 The `gatsby-theme-newrelic` module includes a [useTessen](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#usetessen).
