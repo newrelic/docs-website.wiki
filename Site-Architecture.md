@@ -204,7 +204,7 @@ All of the translation-related workflows use _AWS DynamoDB_ to store state betwe
 | - | - |
 | [`release.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/release.yml) | A pull request is merged into `main` |
 
-Creates a New Relic deployment marker using [`newrelic/deployment-marker-action`](https://github.com/newrelic/deployment-marker-action).
+Creates a GitHub release whose release notes contain descriptions of changes, and the author that made the change.
 
 ### Sync data dictionary
 
