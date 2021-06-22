@@ -5,15 +5,19 @@ I've performed 5 tests for each site and documented them [in this spreadsheet](h
 ## Docs Site 
 ### gatsby develop
 #### Gatsby v3.3.1
-* **Total Build Time** - `3,878.12s`
+* **Total Build Time** - `413.75s`
 * Long Processes
   * **source and transform nodes** - `312.03`
   * **Building development bundle** - `62.65`
   * **createPages** - `27.53`
 
-#### Gatsby v3.5.0
+#### Gatsby v3.5.1
+* **Total Build Time** - `806.68s`
+* Long Processes
+  * **source and transform nodes** - `598.32`
+  * **Building development bundle** - `125.97`
+  * **createPages** - `27.53`
 
-To Do
 ### yarn build:production
 * **Total Build Time** - `3,695.44s`
 * Long Processes
