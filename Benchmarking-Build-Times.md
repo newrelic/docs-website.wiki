@@ -19,6 +19,7 @@ I've performed 5 tests for each site and documented them [in this spreadsheet](h
   * **createPages** - `27.53`
 
 ### yarn build:production
+#### Gatsby v3.3.1
 * **Total Build Time** - `3,695.44s`
 * Long Processes
   * **run page queries** - `2,605.72s - 8248/8248 3.01/s`
@@ -29,6 +30,18 @@ I've performed 5 tests for each site and documented them [in this spreadsheet](h
   * **Building HTML renderer** - `36.47s`
   * **createPages** - `34.21s`
   * **createPagesStatefully** - `18.23s`
+
+#### Gatsby v3.5.1 (Ruairi's Laptop :()
+* **Total Build Time** - `3,970.73s`
+* Long Processes
+  * **run page queries** - `2,886.14s - 8330/8330 3.00/s`
+  * **source and transform nodes** - `522.80s`
+  * **Building static HTML for pages** - `230.86s`
+  * **Building production JavaScript and CSS bundles** - `126.54s`
+  * **onPostBuild** - `70.40s`
+  * **Building HTML renderer** - `43.16s`
+  * **createPages** - `38.67s`
+  * **createPagesStatefully** - `7.98s`
 
 # Gatsby Feature Flags
 
