@@ -61,15 +61,44 @@ New Relic has developed a [Gatsby theme](https://www.gatsbyjs.com/docs/themes/) 
 
 ### 🌐 Hosting and deployment
 
+#### AWS Amplify Hosting
+
 The site is currently hosted on [AWS Amplify](https://aws.amazon.com/amplify/) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Amplify will:
 
 1. Build the site by running `yarn build:production`.
 2. If the build succeeds, deploy the new version.
-3. If the build fails, do keep the previous version deployed.
+3. If the build fails, it will keep the previous version deployed.
 
 Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found in the "checks" tab for the pull request.
 
 For more information about our CD settings, check out the [`amplify.yml`](https://github.com/newrelic/docs-website/blob/develop/amplify.yml) file. For information about other CI processes, see [Github actions](#-github-actions) below.
+
+#### Gatsby Cloud Hosting
+
+The site is in the process of being transitioned to [Gatsby Cloud](https://www.gatsbyjs.com/dashboard/login) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Gatsby Cloud will:
+
+1. Build the site by running `yarn build:production`.
+2. If the build succeeds, deploy the new version.
+3. If the build fails, it will keep the previous version deployed.
+
+Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found in the "checks" tab for the pull request.
+
+For more information about our CD settings, check out the site settings in [Gatsby Cloud](https://www.gatsbyjs.com/dashboard/login). For information about other CI processes, see [Github actions](#-github-actions) below.
+
+#### Gatsby Cloud Bot
+
+Gatsby Cloud uses the Gatsby Cloud Slack Bot to send event notifications to 2 different internal Slack channels:
+
+- `#docs_site_deploys`
+- `#dev-enablement-bots`
+
+
+The Bot will notify users of:
+
+- Build successes
+- Build failures
+- Deploy successes
+- Deploy failures
 
 ## 🖥 Local development
 
