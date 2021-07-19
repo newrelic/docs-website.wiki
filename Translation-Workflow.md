@@ -1,3 +1,19 @@
+- [High-level overview](#high-level-overview)
+- [Automatic workflow](#automatic-workflow)
+  * [Add slugs to translation queue](#add-slugs-to-translation-queue)
+  * [Send content to be translated](#send-content-to-be-translated)
+  * [Check status of translation job](#check-status-of-translation-job)
+- [Manually triggering workflow:](#manually-triggering-workflow)
+- [Scenarios](#scenarios)
+- [Key concepts / Glossary](#key-concepts--glossary)
+    + [GitHub Branches and Pull Requests](#github-branches-and-pull-requests)
+    + [GitHub Actions](#github-actions)
+    + [DynamoDB tables](#dynamodb-tables)
+    + [Serialization / Deserialization](#serialization--deserialization)
+- [AWS Amplify](#aws-amplify)
+- [Context](#context)
+<!-- toc -->
+
 Translation Management System (TMS)
 # High-level overview: 
 In order to make sure we are keeping track of all the files that are edited in our repository, we keep a queue of all the changed files that are .mdx files and have a ‘translate’ property. On every merge into main (I.e. every time we deploy to production or run a “release”), the files that are both of the .mdx type AND have the translate property in the frontmatter are added to this queue. Every two weeks then, a GitHub action executes to send these translated files to our vendor and create a job. A unique identifier for this job is then stored in a separate table. While the job is in the hands of the vendor to be translated, we execute another Github Action daily to determine if the job has been completed. If the job has been completed, the Github Action will execute a series of steps that will take the newly translated content, replace the old translated content with the new translated content, and then create a pull request. This pull request can then be reviewed before being merged in.
@@ -109,8 +125,8 @@ When the job is complete, the yellow mark will turn to a green checkmark. If the
 Some scenarios for running a manual workflow.
 ### There’s a bunch of content that has been deployed to production (i.e. merged into the main branch) and you want to send those translated files over sooner than the two week interval. 
 If you only want to send everything that is in the translation queue earlier, then you will just need to trigger the Send content to be translated workflow. Just follow the steps above to trigger the workflow. The result should be a job in TMS. If there is no job, this could be for a couple of reasons: 
-* There are no files in the translation table. 
-* The job didn’t execute correctly but didn’t fail. Reach out to an engineer on the Developer Enablement team to find out what went wrong (maybe some edge case we missed). 
+    * There are no files in the translation table. 
+    * The job didn’t execute correctly but didn’t fail. Reach out to an engineer on the Developer Enablement team to find out what went wrong (maybe some edge case we missed). 
 
 ### There’s a job completed, and you want those changes in a pull request right away
 
