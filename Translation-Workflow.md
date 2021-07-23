@@ -48,7 +48,7 @@ Over the next two weeks, all of the changed files will be added to this queue co
 ## Send content to be translated
 This action takes all of the saved file names from that translation table in PostresQL, serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on `docs.newrelic.com`, it then creates a job for each language specified in the queue, as well as a batch for each job. It saves those id's to different tables which are used later to check on the status of the job.
 
-<img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
+<img src="https://i.ibb.co/Ms4d97m/Screenshot-2021-07-23-at-14-00-12.png">
 
 ### Relationship Ratios
 * Locales - Translations(pages): 1:Many
