@@ -14,7 +14,7 @@
 - [Context](#context)
 <!-- toc -->
 
-Translation Management System (TMS)
+Translation Vendor (TV)
 # High-level overview: 
 In order to make sure we are keeping track of all the files that are edited in our repository, we keep a queue of all the changed files that are .mdx files and have a ‘translate’ property. On every merge into main (I.e. every time we deploy to production or run a “release”), the files that are both of the .mdx type AND have the translate property in the frontmatter are added to this queue. Every two weeks then, a GitHub action executes to send these translated files to our vendor and create a job. A unique identifier for this job is then stored in a separate table. While the job is in the hands of the vendor to be translated, we execute another Github Action daily to determine if the job has been completed. If the job has been completed, the Github Action will execute a series of steps that will take the newly translated content, replace the old translated content with the new translated content, and then create a pull request. This pull request can then be reviewed before being merged in.
 
@@ -71,7 +71,7 @@ This action executes every day at a specific time (time TBD). It will first chec
 * **Can be manually triggered?** `Yes`
 * **Steps**:
     * Get saved job ids from job id table
-    * Checks TMS if the job is completed by job id
+    * Checks TV if the job is completed by job id
     * If the job is not completed, nothing happens and the job will stop on the “Fetch translated content and deserialize” step.
     * If completed:
          * Downloads translated files 
@@ -124,7 +124,7 @@ When the job is complete, the yellow mark will turn to a green checkmark. If the
 # Scenarios
 Some scenarios for running a manual workflow.
 ### There’s a bunch of content that has been deployed to production (i.e. merged into the main branch) and you want to send those translated files over sooner than the two week interval. 
-If you only want to send everything that is in the translation queue earlier, then you will just need to trigger the Send content to be translated workflow. Just follow the steps above to trigger the workflow. The result should be a job in TMS. If there is no job, this could be for a couple of reasons: 
+If you only want to send everything that is in the translation queue earlier, then you will just need to trigger the Send content to be translated workflow. Just follow the steps above to trigger the workflow. The result should be a job in TV. If there is no job, this could be for a couple of reasons: 
     * There are no files in the translation table. 
     * The job didn’t execute correctly but didn’t fail. Reach out to an engineer on the Developer Enablement team to find out what went wrong (maybe some edge case we missed). 
 
@@ -177,13 +177,13 @@ The other table that we have is for keeping track of the job ids. These get stor
 <img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
 
 ## Serialization / Deserialization 
-In order for TMS to be able to process our files, we need to convert it into a format that they accept. For that reason, we serialize our mdx files into html. What this means is that we convert most of custom components into something that looks like this: 
+In order for TV to be able to process our files, we need to convert it into a format that they accept. For that reason, we serialize our mdx files into html. What this means is that we convert most of custom components into something that looks like this: 
 
 <img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
 
 In this, we take our mdx components and convert them into plain html. We specifically turn our components into divs and props into serialized strings as either attributes of the div or as children of the div. Therefore, only the content that is relevant to the translator is provided while the rest is hidden as attributes html elements. 
 
-When getting this content back from TMS, we get back the same format that we sent it to them with the strings replaced with the translated strings. Then we take all the “serialized” components and convert them back into mdx, and take the file and save it as mdx. 
+When getting this content back from TV, we get back the same format that we sent it to them with the strings replaced with the translated strings. Then we take all the “serialized” components and convert them back into mdx, and take the file and save it as mdx. 
 
 # AWS Amplify
 Although not listed on the diagrams above, AWS Amplify is where we host and deploy our site. Everytime we merge into the main branch, Amplify is triggered to build the latest updates from GitHub. It fetches the code from the main branch and builds the site. Once the site has passed the checks, it deploys the built site to docs.newrelic.com. If the site fails to build, then the new version is not deployed and the engineers are notified. 
@@ -191,4 +191,4 @@ Although not listed on the diagrams above, AWS Amplify is where we host and depl
 <img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
 
 # Context 
-Although also not described in detail in the Automatic workflow section, we also send visual context to TMS during the Send content to be translated workflow. This context is the html straight from the current version of the docs site available on docs.newrelic.com. When we send the context to TMS, they run automatic matching on the files to match the files that we have uploaded to the contexts that we have uploaded. In the Check status of translation files workflow, we delete the contexts for the job that we have created. The reason for this is to ensure that no outdated contexts are being matched. Read more about visual context and context matching here.
+Although also not described in detail in the Automatic workflow section, we also send visual context to TV during the Send content to be translated workflow. This context is the html straight from the current version of the docs site available on docs.newrelic.com. When we send the context to TV, they run automatic matching on the files to match the files that we have uploaded to the contexts that we have uploaded. In the Check status of translation files workflow, we delete the contexts for the job that we have created. The reason for this is to ensure that no outdated contexts are being matched. Read more about visual context and context matching here.
