@@ -46,20 +46,27 @@ Over the next two weeks, all of the changed files will be added to this queue co
     * For each file with the `translate` property, will save the filename for each language that is listed under the translate property.
 
 ## Send content to be translated
-This action takes all of the saved file names from that translation table in dynamoDB, serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on docs.newrelic.com and then creates a job for each language specified in the queue. Lastly, it saves a unique identifier for the job, saved in another table (called job_ids) in DynamoDB which is used later to check on the status of the job.
+This action takes all of the saved file names from that translation table in PostresQL, serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on `docs.newrelic.com`, it then creates a job for each language specified in the queue, as well as a batch for each job. It saves those id's to different tables which are used later to check on the status of the job.
 
 <img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
+
+### Relationship Ratios
+* Locales - Translations(pages): 1:Many
+* Jobs - locales: 1:1
+* Jobs - Batches: 1:1
 
 ### Summary: 
 * Executes: `bi-weekly` 
 * Can be manually triggered? `Yes`
 * Steps:
-    * Get saved filenames from translation table 
-    * Get files from filenames and serialize the content
-    * Send serialized content to vendor and create job
+    * Get files from `Translation` table with `PENDING` status
+    * Get page from filenames and `serialize` the content
+    * Send serialized content to TV and create `job`
+    * Create `batch` for each job
     * Sends visual context by fetching the latest version of page from docs.newrelic.com
-    * Save job id to job ids table 
-    * Clears filenames from translation table
+    * Add jobs in the `Job` table with `job_uid, batch_uid, status`
+    * Add entries to the `TranslationsJobs` table with `translation_id, job_id`
+    * Update translations in the `Translation` table with status `IN_PROGRESS` or `ERRORED` on upload failure
 
 ## Check status of translation job
 This action executes every day at a specific time (time TBD). It will first check if any of the jobs saved are completed. If there is any job complete, then it will download the translated file, deserialize the file and turn it back into the mdx format, and then create a pull request into the ‘develop’ branch with the translated files. After the pull request is successfully created, it will remove the job id from the table, and remove the context for that id from the vendor’s store of contexts.
