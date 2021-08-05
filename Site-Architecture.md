@@ -27,7 +27,7 @@
 
 ## 🥞 Stack
 
-At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [React](https://reactjs.org/) and [MDX](https://mdxjs.com/). It uses [Gatsby](https://www.gatsbyjs.com/) as a static site generator and is hosted on [AWS Amplify](https://aws.amazon.com/amplify/).
+At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [React](https://reactjs.org/) and [MDX](https://mdxjs.com/). It uses [Gatsby](https://www.gatsbyjs.com/) as a static site generator and is hosted on [Gatsby Cloud](https://www.gatsbyjs.com/products/cloud/).
 
 ### 🎸 JAMstack
 
@@ -46,7 +46,7 @@ At a high level, [docs.newrelic.com](https://docs.newrelic.com) is built with [R
 | [GraphQL](https://graphql.org/) | Querying content within the site |
 | [Emotion](/docs/introduction) | CSS in JS (styles) |
 | [Github Actions](https://github.com/features/actions) | Task automation ([see below](#-github-actions)) |
-| [AWS Amplify](https://aws.amazon.com/amplify/) | Hosting & deployments ([see below](#-hosting-and-deployment)) |
+| [Gatsby Cloud](https://www.gatsbyjs.com/products/cloud/) | Hosting & deployments ([see below](#-hosting-and-deployment)) |
 | [Yarn](https://yarnpkg.com/) | Package management & task runner |
 
 ### 🔌 Gatsby plugins
@@ -61,27 +61,15 @@ New Relic has developed a [Gatsby theme](https://www.gatsbyjs.com/docs/themes/) 
 
 ### 🌐 Hosting and deployment
 
-#### AWS Amplify Hosting
-
-The site is currently hosted on [AWS Amplify](https://aws.amazon.com/amplify/) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Amplify will:
-
-1. Build the site by running `yarn build:production`.
-2. If the build succeeds, deploy the new version.
-3. If the build fails, it will keep the previous version deployed.
-
-Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found in the "checks" tab for the pull request.
-
-For more information about our CD settings, check out the [`amplify.yml`](https://github.com/newrelic/docs-website/blob/develop/amplify.yml) file. For information about other CI processes, see [Github actions](#-github-actions) below.
-
 #### Gatsby Cloud Hosting
 
-The site is in the process of being transitioned to [Gatsby Cloud](https://www.gatsbyjs.com/dashboard/login) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Gatsby Cloud will:
+The site is currently hosted on [Gatsby Cloud](https://www.gatsbyjs.com/products/cloud/) (and is connected to the repository via a webhook). To deploy a new version of the site, simply merge into `main` (our mainline branch). Gatsby Cloud will:
 
 1. Build the site by running `yarn build:production`.
 2. If the build succeeds, deploy the new version.
 3. If the build fails, it will keep the previous version deployed.
 
-Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found in the "checks" tab for the pull request.
+Additionally, whenever a pull request is created, a "preview" environment will be spun up. A link for this environment can be found as a comment on your pull request once it finishes building. You can monitor it via the `Gatsby Build Service` job, located in the `Checks` section.
 
 For more information about our CD settings, check out the site settings in [Gatsby Cloud](https://www.gatsbyjs.com/dashboard/login). For information about other CI processes, see [Github actions](#-github-actions) below.
 
@@ -186,6 +174,8 @@ _NOTE: The translated-related jobs are documented further in an internal documen
 | Workflow file | Trigger |
 | - | - |
 | [`build-cache.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-cache.yml) | New code pushed to `develop` |
+
+**note**: As of writing this the paragraph below is still correct. However, we will be moving to using the Gatsby Cloud jobs instead of our custom ones, since the Gatsby build reports back consistently.
 
 Since Amplify does not always accurately communicate the success of PR builds ([aws-amplify/amplify-console#550](https://github.com/aws-amplify/amplify-console/issues/550)), we run our own build of the site. This will be run when a new pull request is made and is required to pass before new code can be merged into `develop`.
 
