@@ -1,4 +1,4 @@
-This site is hosted on [AWS Amplify](https://aws.amazon.com/amplify/) and is maintained / supported by New Relic's [_Developer Experience_](https://github.com/orgs/newrelic/teams/developer-experience) team. If you have any questions or comments, feel free to [create an issue](https://github.com/newrelic/docs-website/issues/new/choose) or reach out to us at [devexperience@newrelic.com](mailto:devexperience@newrelic.com).
+This site is hosted on [Gatsby Cloud](https://www.gatsbyjs.com/products/cloud/) and is maintained / supported by New Relic's [_Developer Experience_](https://github.com/orgs/newrelic/teams/developer-experience) team. If you have any questions or comments, feel free to [create an issue](https://github.com/newrelic/docs-website/issues/new/choose) or reach out to us at [devexperience@newrelic.com](mailto:devexperience@newrelic.com).
 
 # Helpful links
 * [Troubleshooting dashboard](https://staging.one.nr/0e1wZmDZQ6P)
@@ -19,23 +19,22 @@ This site is hosted on [AWS Amplify](https://aws.amazon.com/amplify/) and is mai
 ## Rollback a release
 If the site is not loading, or a piece of functionality is broken, you may will likely need to rollback to a stable release using the following steps. There are two ways to rollback a release:
 
-### Via Amplify
-If you are an engineer who has access to the Amplify console, the following steps will be the fastest way to rollback a release:
-1. Log into the Amplify console via nr-prod okta.
-2. Select the `developer-webiste` app.
-3. Under `Frontend environments`, select `main`.
-4. Click the `View build history` button to see the previous builds that have run.
-5. Find the appropriate build and click `Build #xxx` to select it.
-6. Click `Redeploy this version` to initiate a validation & deployment.
-7. Notify the engineering team so that the issue which caused the rollback can be addressed.
+### Via Gatsby Cloud
+1. Log into Gatsby Cloud with Github two-factor.
+2. Select the developer-website site.
+3. Click View production history to see all the previous builds that have run.
+4. Find the appropriate build to roll back to. Click Publish to deploy that build of the site.
+5. Validate once the deploy is finished.
+6. Notify The Developer Experience Team and the @hero in #help-deven-websites of the rollback so we can address the underlying issue.
+
 
 ### Via Github
-If you do not have access to Amplify, you can perform a rollback using Github:
+If you do not have access to Gatsby Cloud, you can perform a rollback using Github:
 1. [Find the pull request](https://github.com/newrelic/docs-website/pulls?q=is%3Apr+is%3Aclosed+base%3Amain) (into `main`) that you would like to rollback.
 2. Click `Revert` to create a new pull request that undoes this work.
 3. Have someone review the rollback and approve the pull request.
 4. Once the necessary checks have passed, merge into `main`.
-5. A build will be triggered in Amplify. Once complete, the rollback will be released.
+5. A build will be triggered in Gatsby Cloud. Once complete, the rollback will be released.
 6. Notify the engineering team so that the issue which caused the rollback can be addressed.
 
 ## Respond to an incident
