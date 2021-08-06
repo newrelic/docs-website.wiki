@@ -23,16 +23,13 @@ Every two weeks, a GitHub action executes to send these translation files to our
 <img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
 
 # Automatic workflow:
-<img align="right" src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
-This section contains a lot of diagrams explaining each part of the workflow. For reference, some items are color-coded to make them easier to understand. Here is the color key for understanding the diagrams. To become more familiar with the GitHub related terminology or any of the technologies used in the workflow, visit the key concepts section.
+This section contains a lot of diagrams explaining each part of the workflow.To become more familiar with the GitHub related terminology or any of the technologies used in the workflow, visit the key concepts section.
 
 Throughout the week, content contributors add changes to our site by creating pull requests off of the `develop` branch. This happens dozens of times per day. Less frequently, we release those changes (once to multiple times a day) to production through a pull request to our `main` branch (i.e. production environment.)
 
-<img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
-
 When we merge into our `main` branch, we execute the first of localization GitHub actions: 
 
-## Add slugs to translation queue
+## Add slugs to translation table
 This action looks through all of the files that are being merged into the main branch, finds the files that are of the MDX type and have the ‘translate’ frontmatter. It then adds the file names (i.e. the slugs) to a data store (or table or queue, lots of names for this) in DynamoDB that is keyed by the language that they are to be translated in. 
 
 <img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
