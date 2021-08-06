@@ -31,7 +31,7 @@ When we merge into our `main` branch, we execute the first of localization GitHu
 
 
 ## Add slugs to translation table
-This action looks through all of the files that are being merged into the main branch, finds the files that are of the `.mdx` type and have the ‘translate’ frontmatter. It then adds the file names (i.e. the slugs) to a data store (or table or queue, lots of names for this) in a PostgreSQL database along with the `locale` they are to be translated to and a `status` of `PENDING`. 
+This action looks through all of the files that are being merged into the main branch, finds the files that are of the `.mdx` type and have the ‘translate’ frontmatter. It then adds the file names (i.e. the slugs) to a PostgreSQL database table called **Translation** along with the `locale` they are to be translated to and a `status` of `PENDING`. 
 
 Over the next two weeks, all of the changed files will be added to this queue continuously on every merge to main. 
 
@@ -41,10 +41,10 @@ Over the next two weeks, all of the changed files will be added to this queue co
 * Steps:
     * Looks at the files that have been changed on the merge
     * Saves the filenames (or slugs) that have `translate` property in the frontmatter
-    * For each file with the `translate` property, will save the filename, locale and status
+    * For each file with the `translate` property, will save the filename, locale and status to the Translation table
 
 ## Send content to be translated
-This action takes all of the saved file names from that translation table in PostresQL, serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on `docs.newrelic.com`, it then creates a job for each language specified in the queue, as well as a batch for each job. It saves those id's to different tables which are used later to check on the status of the job.
+This action takes all of the saved file names from that **Translation** table, serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on `docs.newrelic.com`, it then creates a job for each language specified in the queue, as well as a batch for each job. It saves those id's to different tables which are used later to check on the status of the job.
 
 ### Relationship Ratios
 * Locales - Translations(pages): 1:Many
