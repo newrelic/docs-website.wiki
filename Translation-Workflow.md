@@ -20,7 +20,7 @@ In order to make sure we are keeping track of all the files that are edited in o
 
 Every two weeks, a GitHub action executes to send these translation files to our vendor and create a job. A unique identifier for this job is then stored in a separate table. While the job is in the hands of the vendor to be translated, we execute another Github Action daily to determine if the job has been completed. If the job has been completed, the Github Action will execute a series of steps that will take the newly translated content, replace the old translated content with the new translated content, and then create a pull request. This pull request can then be reviewed before being merged in.
 
-<img src="https://socialistmodernism.com/wp-content/uploads/2017/07/placeholder-image.png" width="150">
+<iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FPh8QXJlXm2Xxu2As27HBqx%2FSend-Translation%3Fnode-id%3D0%253A1" allowfullscreen></iframe>
 
 # Automatic workflow:
 This section contains a lot of diagrams explaining each part of the workflow.To become more familiar with the GitHub related terminology or any of the technologies used in the workflow, visit the key concepts section.
@@ -28,6 +28,7 @@ This section contains a lot of diagrams explaining each part of the workflow.To 
 Throughout the week, content contributors add changes to our site by creating pull requests off of the `develop` branch. This happens dozens of times per day. Less frequently, we release those changes (once to multiple times a day) to production through a pull request to our `main` branch (i.e. production environment.)
 
 When we merge into our `main` branch, we execute the first of localization GitHub actions: 
+
 
 ## Add slugs to translation table
 This action looks through all of the files that are being merged into the main branch, finds the files that are of the MDX type and have the ‘translate’ frontmatter. It then adds the file names (i.e. the slugs) to a data store (or table or queue, lots of names for this) in DynamoDB that is keyed by the language that they are to be translated in. 
