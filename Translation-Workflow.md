@@ -16,7 +16,7 @@
 
 Translation Vendor (TV)
 # High-level overview: 
-In order to make sure we are keeping track of all the files that are edited in our repository, we keep a database record of all the changed files that are `.mdx` files and have a `translate` property. On every merge into the main branch (i.e. every time we deploy to production or run a **release**), any files that are of type `.mdx` and have the `translate` property in the frontmatter are added to the database. 
+In order to make sure we are keeping track of all the files that are edited in our repository, we keep a database record of all files that are marked for translation. On every merge into the main branch (i.e. every time we deploy to production or run a **release**), any files that are of type `.mdx` and have the `translate` property in the frontmatter are added to the database. 
 
 Every two weeks, a GitHub action executes to send these translation files to our vendor and create a job. A unique identifier for this job is then stored in a separate table. While the job is in the hands of the vendor to be translated, we execute another Github Action daily to determine if the job has been completed. If the job has been completed, the Github Action will execute a series of steps that will take the newly translated content, replace the old translated content with the new translated content, and then create a pull request. This pull request can then be reviewed before being merged in.
 
