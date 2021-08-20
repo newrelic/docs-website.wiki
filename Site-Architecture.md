@@ -237,9 +237,17 @@ Syncs the attribute definition data from the repository to the data dictionary s
 
 | Workflow file | Trigger |
 | - | - |
-| [`validate-pr.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/validate-pr.yml) | Pull request created into `develop` or `main` |
+| [`validate-pr.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/validate-pr.yml) | Pull request created into `develop` or `main`|
 
 Builds the site, runs a test suite, and lints the code. This is run on every pull request and is used as an automated way to check if a pull request is "passing".
+
+### Auto-assign reviewer
+
+| Workflow file | Trigger |
+| - | - |
+| [`auto_assign.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/auto_assign.yml) | Pull request created or marked ready-for-review, and also labeled `from_tw` |
+
+Automatically assigns a member of the documentation team as reviewer.
 
 ## ✅ Content Translation workflow
 
