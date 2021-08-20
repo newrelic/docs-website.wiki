@@ -18,6 +18,7 @@
     - [Release](#release)
     - [Sync data dictionary](#sync-data-dictionary)
     - [Validate Pull Request](#validate-pull-request)
+    - [Auto-assign reviewer](#auto-assign-reviewer)
   - [✅ Content Translation workflow](#-content-translation-workflow)
   - [✨ "Docs as a Service" JSON and XML endpoints](#-docs-as-a-service-json-and-xml-endpoints)
     - [Release Notes RSS Feed](#release-notes-rss-feed)
