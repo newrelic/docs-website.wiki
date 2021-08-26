@@ -10,7 +10,7 @@
   - [🖥 Local development](#-local-development)
   - [🗂 Directory structure](#-directory-structure)
   - [🤖 Github actions](#-github-actions)
-    - [Build and cache site](#build-and-cache-site)
+    - [Gatsby Build Service](#gatsby-build-service)
     - [Build with Swiftype content](#build-with-swiftype-content)
     - [Add slugs to translation queue](#add-slugs-to-translation-queue)
     - [Send content to be translated](#send-content-to-be-translated)
@@ -170,15 +170,12 @@ We use Github actions to perform a number of CI-related tasks. The workflow file
 
 _NOTE: The translated-related jobs are documented further in an internal document._
 
-### Build and cache site
-
+### Gatsby Build Service
 | Workflow file | Trigger |
 | - | - |
-| [`build-cache.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-cache.yml) | New code pushed to `develop` |
+| Provided by the Gatsby Cloud integration | PRs to and commits pushed to `develop` and `main` |
 
-**note**: As of writing this the paragraph below is still correct. However, we will be moving to using the Gatsby Cloud jobs instead of our custom ones, since the Gatsby build reports back consistently.
-
-Since Amplify does not always accurately communicate the success of PR builds ([aws-amplify/amplify-console#550](https://github.com/aws-amplify/amplify-console/issues/550)), we run our own build of the site. This will be run when a new pull request is made and is required to pass before new code can be merged into `develop`.
+Our integration with Gatsby Cloud provides a build job to ensure that the site can be built before a merge and provides a preview build of the branch. Once the build has finished, the `gatsby-cloud` bot will leave a comment on the associated PR with links to the preview and logs. You can always view the build progress by finding the job under the `Checks` section of your PR, clicking `Details`, and then following the link to Gatsby Cloud.
 
 ### Build with Swiftype content
 
