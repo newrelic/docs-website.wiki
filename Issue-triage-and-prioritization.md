@@ -39,7 +39,7 @@ Resolution: `ASAP`
 
 * A single service outage for a critical service of the site: (e.g; Data Dictionary, Search, What's new, etc ).
 
-* A severe UI issue that has no work around and has significant business our user impacts.
+* A severe UI issue that has no work around and has significant business or user impacts.
 
 * A high priority escalation from the New Relic Executive Team.
 
