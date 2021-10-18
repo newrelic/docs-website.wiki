@@ -55,8 +55,10 @@ these attributes are attached to each action.
 |`feedback_click`| occurs when the yes / no feedback buttons are clicked|
 |`copyCodeBlock_click`| occurs when the copy code block button is clicked|
 |`hash_request`| occurs when a page header link that contains a `#` is clicked|
-|`externalLink_click`| occurs when a external link is clicked|
-|`cookieConsent`| occurs when user clicks `No` in cookie consent dialog |
+|`tableOfContents_click `| occurs when a link in the On this page menu is clicked|
+|`externalLink_click`| occurs when a external link is clicked. Use `navInteractionType` attribute to filter for nav-related clicks|
+|`internalLink_click`| occurs when an internal link is clicked. Use `navInteractionType` attribute to filter for nav-related clicks|
+|`navInteraction`| occurs when the left nav is filtered via text input, when a menu item is toggled open/closed.|
 
 ### Browser Instrumentation Example
 
