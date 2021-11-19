@@ -29,6 +29,8 @@ where it's available in NR1 Dashboards or Amplitude or GA, please reach out the 
 
 ## New Relic Browser Agent Events
 
+⚠️ Most Browser Agent Events are now deprecated, we only collect Browser PageView events currently
+
 This site uses [New Relic browser monitoring](https://docs.newrelic.com/docs/browser/browser-monitoring/getting-started/introduction-browser-monitoring)
 to track specific events on the site.
 
@@ -63,7 +65,8 @@ these attributes are attached to each action.
 ### Browser Instrumentation Example
 
 The `gatsby-theme-newrelic` module includes hooks that wrap the `browser.addPageAction()` api. You can see an example of how they are implemented here:
- - [useIntrumentedData](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#useinstrumenteddata)
+ - ~~[useIntrumentedData](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#useinstrumenteddata)~~
+    - ⚠️ We have deprecated the `useInstrumentedData` hook, please use `useInstrumentedHandler`
  - [useInstrumentedHandler](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#useinstrumentedhandler)
 
 In the component you want to add a page action, simply import using:
@@ -79,12 +82,11 @@ to third-party and database endpoints via the Segment.io API.
 
 ### Event data
 
-|ActionName| Action Trigger|
+|EventName| Event Trigger|
 |----------|---------------|
-`TDOC_DocPageLinkClick_stitchedPathLinkClick` |occurs when a user clicks on a button deemed a "stitched path" |
+`TDOC_SectionTitle_sectionTitleClick` | occurs when a section title on the home page is clicked |
 `TDOC_DocPageView_docView`| occurs when a docs page is viewed|
-`TDOC_PositiveFeedbackClick_feedbackThumbClick` |occurs when a user clicks on a positive feedback button |
-`TDOC_NegativeFeedbackClick_feedbackThumbClick` |occurs when a user clicks on a negative feedback button |
+`defaultForMoreHelpLinkClick` | occurs when a link in Default Related Content is clicked |
 
 ### Tessen Instrumentation Example
 The `gatsby-theme-newrelic` module includes a [useTessen](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#usetessen).
@@ -100,15 +102,21 @@ const CustomComponent = () => {
   const tessen = useTessen();
 ```
 
-Then use the hooks `track()` function and set an `eventName`, `actionName` and `attributes` as required. You can perform this any callback function, for example `onClick()`:
+Then use the hooks `track()` function and set an `eventName`, `category` and `attributes` as required. You can perform this any callback function, for example `onClick()`:
 
 ```js
 onClick={(e) => {
-    tessen.track('eventName', `actionName`, {
+    tessen.track({
+        eventName: 'signupButtonClick',
+        category: 'SignupButton',
         attribute1: e.target.value,
     });
 }}
 ```
+
+Requirements:
+ - `eventName` value needs to be in Camel Case
+ - `category` value needs to be in Title Case
 
 #### Debugging
 
