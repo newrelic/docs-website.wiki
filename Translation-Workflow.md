@@ -1,88 +1,147 @@
 - [High-level overview](#high-level-overview)
-- [Automatic workflow](#automatic-workflow)
-  * [Add slugs to translation queue](#add-slugs-to-translation-queue)
-  * [Send content to be translated](#send-content-to-be-translated)
-  * [Check status of translation job](#check-status-of-translation-job)
+  - [Purpose](#purpose)
+  - [What is the translation process](#what-is-the-translation-process)
+- [Detailed Overview](#detailed-overview)
+  - [Background](#background)
+  - [Workflow 1: Queueing Translation Requests](#workflow-1-queueing-translation-requests)
+    - [Summary](#summary)
+  - [Workflow 2a: Sending content for machine translation](#workflow-2a-sending-content-for-machine-translation)
+    - [Summary](#summary-1)
+  - [Workflow 2b: Sending content for human translation](#workflow-2b-sending-content-for-human-translation)
+    - [Summary](#summary-2)
+  - [Workflow 3: Downloading finished translations, cleaning up](#workflow-3-downloading-finished-translations-cleaning-up)
+    - [Summary](#summary-3)
 - [Manually triggering workflow:](#manually-triggering-workflow)
 - [Scenarios](#scenarios)
+    - [There’s a bunch of content that has been deployed to production (i.e. merged into the main branch) and you want to send those translated files over sooner than the two week interval.](#theres-a-bunch-of-content-that-has-been-deployed-to-production-ie-merged-into-the-main-branch-and-you-want-to-send-those-translated-files-over-sooner-than-the-two-week-interval)
+    - [There’s a job completed, and you want those changes in a pull request right away](#theres-a-job-completed-and-you-want-those-changes-in-a-pull-request-right-away)
+    - [You have some files that you want to add to the `translations` queue.](#you-have-some-files-that-you-want-to-add-to-the-translations-queue)
+    - [There is a file that hasn’t been translated before into that language](#there-is-a-file-that-hasnt-been-translated-before-into-that-language)
+    - [There is a file where you want to re-run a translation but hasn’t been edited recently](#there-is-a-file-where-you-want-to-re-run-a-translation-but-hasnt-been-edited-recently)
 - [Key concepts / Glossary](#key-concepts--glossary)
-    + [GitHub Branches and Pull Requests](#github-branches-and-pull-requests)
-    + [GitHub Actions](#github-actions)
-    + [PostgreSQL tables](#postgresql-tables)
-    + [Serialization / Deserialization](#serialization--deserialization)
+  - [GitHub Branches and Pull Requests](#github-branches-and-pull-requests)
+  - [GitHub Actions](#github-actions)
+- [PostgreSQL tables](#postgresql-tables)
+  - [Translations](#translations)
+  - [Jobs](#jobs)
+  - [TranslationsJobs](#translationsjobs)
+  - [Locales](#locales)
+  - [Statuses](#statuses)
+  - [Serialization / Deserialization](#serialization--deserialization)
 - [Gatsby Cloud](#gatsby-cloud)
 - [Context](#context)
 <!-- toc -->
 
-Translation Vendor (TV)
-# High-level overview: 
-In order to make sure we are keeping track of all the files that are edited in our repository, we keep a database record of all files that are marked for translation. On every merge into the main branch (i.e. every time we deploy to production or run a **release**), any files that are of type `.mdx` and have the `translate` property in the frontmatter are added to the database. 
+# High-level overview
 
-Every two weeks, a GitHub action executes to send these translation files to our vendor and create a job. A unique identifier for this job is then stored in a separate table. While the job is in the hands of the vendor to be translated, we execute another Github Action daily to determine if the job has been completed. If the job has been completed, the Github Action will execute a series of steps that will take the newly translated content, replace the old translated content with the new translated content, and then create a pull request. This pull request can then be reviewed before being merged in.
+## Purpose
 
-**NOTE:** Check out the workflow Figma design for a visual reference [here](https://www.figma.com/file/Ph8QXJlXm2Xxu2As27HBqx/Send-Translation?node-id=0%3A1)
+The site has content & accepts contributions in english, but users can be located anywhere in the world. The translation process takes the english content and translates it into other languages.
 
-# Automatic workflow:
-To become more familiar with the GitHub related terminology or any of the technologies used in the workflow, visit the key concepts section.
+## What is the translation process
 
-Throughout the week, content contributors add changes to our site by creating pull requests off of the `develop` branch. This happens dozens of times per day. Less frequently, we release those changes (once to multiple times a day) to production through a pull request to our `main` branch (i.e. production environment.)
+The translation process has the following high-level steps:
 
-When we merge into our `main` branch, we execute the first of localization GitHub actions: 
+1. When a PR to main is merged, if it includes translatable files, queue those files up to be translated.
+2. Submit queued translation requests to vendor.
+3. Check for finished translations, download translated files and add them to the repo.
 
+Additionally, we've recently added the ability to have content be machine translated, but the process is ultimately still the same, we just decide in the first step if content should be machine or human translated.
 
-## Add slugs to translation table
-This action looks through all of the files that are being merged into the main branch, finds the files that are of the `.mdx` type and have the ‘translate’ frontmatter. It then adds the file names (i.e. the slugs) to a PostgreSQL database table called **Translation** along with the `locale` they are to be translated to and a `status` of `PENDING`. 
+**NOTE:** Check out the workflow Figma design for a visual reference [here](https://www.figma.com/file/Ph8QXJlXm2Xxu2As27HBqx/Send-Translation?node-id=0%3A1).
 
-Over the next two weeks, all of the changed files will be added to this queue continuously on every merge to main. 
+# Detailed Overview
 
-### Summary: 
-* Executes: `on every merge to the `main` branch` 
-* Can be manually triggered? `No`
-* Steps:
-    * Looks at the files that have been changed on the merge
-    * Saves the filenames (or slugs) that have `translate` property in the frontmatter
-    * For each file with the `translate` property, will save the filename, locale and status to the Translation table
+## Background
 
-## Send content to be translated
-This action takes all of the saved file names from that **Translation** table, serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on `docs.newrelic.com`, it then creates a job for each language specified in the queue, as well as a batch for each job. It saves those id's to different tables which are used later to check on the status of the job.
+The whole process is executed as a series of GitHub workflows which can be found [here](https://github.com/newrelic/docs-website/tree/develop/.github/workflows).
 
-### Relationship Ratios
-* Locales - Translations(pages): 1:Many
-* Jobs - locales: 1:1
-* Jobs - Batches: 1:1
+The workflows are:
 
-### Summary: 
-* Executes: `bi-weekly` 
-* Can be manually triggered? `Yes`
-* Steps:
-    * Get files from `Translation` table with `PENDING` status
-    * Get page from filenames and `serialize` the content
-    * Send serialized content to TV and create `job`
-    * Create `batch` for each job
-    * Sends visual context by fetching the latest version of page from docs.newrelic.com
-    * Add jobs in the `Job` table with `job_uid, batch_uid, status`
-    * Add entries to the `TranslationsJobs` table with `translation_id, job_id`
-    * Update translations in the `Translation` table with status `IN_PROGRESS` or `ERRORED` on upload failure
+- queueing translation requests
+  - this workflow takes a PR, looks for translatable files, and queues them up for either human or machine translation
+- sending content for machine translation
+  - this workflow takes queued up machine translation requests, and submits them to the vendor
+- sending content for human translation
+  - this workflow takes queued up  human translation requests, and submits them to the vendor
+- checking for finished translations, downloading content, cleaning up
+  - this workflow has two jobs (one for human, one for machine) which check a given project for finished translations, downloads translated files, and PRs them back into the repository
 
-## Check status of translation job
-This action executes every day at a specific time. It will first check if any of the jobs saved are completed. If there is any job complete, then it will update the status of the **Translation** and the **Job** in the PostgreSQL tables to `COMPLETED`. It will download the translated file from the Translation Vendor, deserialize the file and turn it back into the mdx format, and then create a pull request into the ‘develop’ branch with the translated files. 
+## Workflow 1: Queueing Translation Requests
 
-After the pull request is successfully created, it will remove both the **Translation** and the **Job** from the tables, and remove the context for that id from the vendor’s store of contexts. 
+This workflow looks through all of the files that are being merged into the main branch, finds the files that are of the `.mdx` type and have the `translate` frontmatter. It then adds the file names (i.e. the slugs) to a PostgreSQL database table called `translations` along with the `locale` they are to be translated to and a `status` of `PENDING`.
 
-### Summary: 
-* **Executes**: `daily`
-* **Can be manually triggered?** `Yes`
-* **Steps**:
-    * Get saved job ids from job id table
-    * Checks TV if the job is completed by job id
-    * If the job is not completed, nothing happens and the job will stop on the “Fetch translated content and deserialize” step.
-    * If completed:
-         * Updates table statuses to `COMPLETED`
-         * Downloads translated files 
-         * Saves translated files
-         * Creates a pull request to develop with the newly translated files
-         * Deletes Job and Translation from respective tables 
-         * Deletes context
+Over the next two weeks, all of the changed files will be added to this queue continuously on every merge to main. If a particular file is changed multiple times in this period, it is only queued once for sending.
+
+As part of the machine translation work, this step also determines whether a file is meant to be human or machine translated. To do this, we look at the `translate` frontmatter, which indicates to us what is meant to be human translated. Anything not included in the `translate` frontmatter, or if the frontmatter is missing entirely, indicates to us that a document should be machine translated. Once we know that, we set the `project_id` field in the `translations` database table for the translation request record.
+
+### Summary
+
+- Executes: on every merge to the `main` branch`
+- Can be manually triggered? `No`
+- Steps:
+  - Looks at the files that have been changed on the merge
+  - Saves the filenames (or slugs) that have `translate` property in the frontmatter
+  - For each file with the `translate` property, will save the filename, locale and status to the Translation table
+    - `project_id` set to either machine or human translation project
+
+## Workflow 2a: Sending content for machine translation
+
+This workflow takes all machine translation requests from the `translations` table (based on `project_id`), serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on `docs.newrelic.com`, it then creates a job for each language specified in the queue, as well as a batch for each job. It saves those id's to the `jobs` database table which are used later to check on the status of the job.
+
+### Summary
+
+- Executes: on the `1st` and `15th` of the month
+- Can be manually triggered? `Yes`
+- Steps:
+  - Get files from `Translation` table with `PENDING` status
+  - Get page from filenames and `serialize` the content
+  - Send serialized content to TV and create `job`
+  - Create `batch` for each job
+  - Sends visual context by fetching the latest version of page from docs.newrelic.com
+  - Add jobs in the `Job` table with `job_uid, batch_uid, status, project_id`
+  - Add entries to the `TranslationsJobs` table with `translation_id, job_id`
+  - Update translations in the `Translation` table with status `IN_PROGRESS` or `ERRORED` on upload failure
+
+## Workflow 2b: Sending content for human translation
+
+This workflow takes all human translation requests from the `translations` table (based on `project_id`), serializes the content into a form that can be consumed by the vendor, sends the visual context for each page off of what is on `docs.newrelic.com`, it then creates a job for each language specified in the queue, as well as a batch for each job. It saves those id's to the `jobs` database table which are used later to check on the status of the job.
+
+### Summary
+
+- Executes: on the `1st` and `15th` of the month
+- Can be manually triggered? `Yes`
+- Steps:
+  - Get files from `Translation` table with `PENDING` status
+  - Get page from filenames and `serialize` the content
+  - Send serialized content to TV and create `job`
+  - Create `batch` for each job
+  - Sends visual context by fetching the latest version of page from docs.newrelic.com
+  - Add jobs in the `Job` table with `job_uid, batch_uid, status, project_id`
+  - Add entries to the `TranslationsJobs` table with `translation_id, job_id`
+  - Update translations in the `Translation` table with status `IN_PROGRESS` or `ERRORED` on upload failure
+
+## Workflow 3: Downloading finished translations, cleaning up
+
+This workflow executes every day at 1am. It has nearly identical workflow jobs -- one job is for human translations, the other for machine translations. Each workflow job will check if its respective type (machine or human) has completed translation jobs from the vendor. For each completed job, it will update the status of the `translation` and the `job` in the PostgreSQL tables to `COMPLETED`. It will download the translated file from the Translation Vendor, deserialize the file and turn it back into the mdx format, and then create a pull request into the ‘develop’ branch with the translated files.
+
+After the pull request is successfully created, it will remove completed `translations` and `jobs` from the database, and remove the context for that id from the vendor’s store of contexts.
+
+### Summary
+
+- Executes: `daily`
+- Can be manually triggered? `Yes`
+- Steps:
+  - Get saved job ids from job id table
+  - Checks TV if the job is completed by job id
+  - If the job is not completed, nothing happens and the job will stop on the “Fetch translated content and deserialize” step.
+  - If completed:
+    - Updates table statuses to `COMPLETED`
+    - Downloads translated files
+    - Saves translated files
+    - Creates a pull request to develop with the newly translated files
+    - Deletes Job and Translation from respective tables
+    - Deletes context
 
 And there you have it! The files will be fully translated and added to our staging environment. In order to deploy it to production, another PR from develop to main needs to be created (i.e. a release).
 
@@ -129,41 +188,57 @@ Once you are in the file, you may click the little pen icon in the right hand co
 
 This is a case we hopefully wouldn’t run into, since we are constantly keeping track of all the files that have been edited and regularly sending them to be translated. If, however, something happens and there is some need to run a translation on a file that hasn’t been edited recently (no changes to frontmatter, no editing of the content) then reach out to someone on the Developer Enablement team. We may suggest running the translation separately as not part of the workflow (i.e. uploading the files manually, downloading them and then creating a PR) or we can add the filenames manually to the translation queue, but this is not recommended.
 
-# Key concepts / Glossary: 
+# Key concepts / Glossary
 
 ## GitHub Branches and Pull Requests
+
 Branches are source code for a specific version of the code. You usually branch off of the `default` branch which is the source of truth for your codebase. When you branch off of the `default` branch and make some changes, you can create a pull request to add those changes back in. In a pull request, you are requesting that the changes you made in your branch get merged into the `default` or base branch.
 
-On our site, we have a little bit of a different set up. We have two branches that are the source of truth for our codebase. We have the `develop` branch which holds the code for our “staging environment” (meaning everything that we want to change before publishing it to the whole world) and then the `main` branch which holds the code for our “production environment.” 
+On our site, we have a little bit of a different set up. We have two branches that are the source of truth for our codebase. We have the `develop` branch which holds the code for our “staging environment” (meaning everything that we want to change before publishing it to the whole world) and then the `main` branch which holds the code for our “production environment.”
 
 When we make changes to our codebase, we branch off the develop branch and then merge pull requests into the develop branch. When we want to release all these changes to production, we then create a pull request to merge develop into the main branch. We call the pull requests from the develop branch into the main branch “releases” since they are releasing the content to production.
 
-## GitHub Actions: 
+## GitHub Actions
+
 Github Actions are just basically scripts that are run in one of three ways: 
-* By some other interaction on GitHub (creating a pull request, merging one branch into another, ect). 
-* On a time interval (cron job: everyday at 6pm, every two weeks at 1am, ect.) 
-* Or manually triggering the action (or “workflow” or “script”) from the GitHub UI. 
+* By some other interaction on GitHub (creating a pull request, merging one branch into another, ect).
+* On a time interval (cron job: everyday at 6pm, every two weeks at 1am, ect.)
+* Or manually triggering the action (or “workflow” or “script”) from the GitHub UI.
 Github Actions are also called workflows, and inside those workflows are jobs (separate scripts that run to complete the workflow). Most of our workflows only have one job, which contains a series of steps.
 
-# PostgreSQL tables. 
-We have 3 tables in AWS RDS for keeping track of our localization workflow.
+# PostgreSQL tables
 
-### Translation
- - `id`
- - `slug`
- - `status`
- - `locale`
+We have the following tables in our localization workflow:
 
-### TranslationsJobs
- - `job_id`
- - `translation_id`
+## Translations
 
-### Job
- - `id`
- - `job_uid`
- - `batch_uid`
- - `status`
+- `id`
+- `slug`
+- `status`
+- `locale`
+- `project_id`
 
+## Jobs
+
+- `id`
+- `job_uid`
+- `batch_uid`
+- `status`
+
+## TranslationsJobs
+
+- `job_id`
+- `translation_id`
+
+## Locales
+
+- `id`
+- `locale` - one of `[ja-JP]`
+
+## Statuses
+
+- `id`
+- `status` - one of `[PENDING, IN_PROGRESS, IN_REVIEW, COMPLETED, ERRORED]`
 
 ## Serialization / Deserialization 
 In order for TV to be able to process our files, we need to convert it into a format that they accept. For that reason, we serialize our mdx files into html.
