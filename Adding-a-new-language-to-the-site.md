@@ -29,4 +29,4 @@ Add the new language and any exclusions. Make sure to update both the excludePat
  
 ## 🐘 postgres
 1. Update the locales table with the new locale
-* This is a table just for locale foreign keys. If we don't include the new locale the others tables will fail to relate. We may streamline this later but at the moment it is manual
+    * This is a table just for locale foreign keys. If we don't include the new locale the others tables will fail to relate. We may streamline this later but at the moment it is manual
