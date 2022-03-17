@@ -3,7 +3,7 @@
 * [docs-website](#docs-website)
 * [postgres](#postgres)
 
-This wiki assumes that smartling is ready to go
+You'll also need to collaborate with the language team and our translation vendor to make sure it's ready to receive requests.
 
 ## 🎨 gatsby-theme-newrelic
 1. `packages/gatsby-theme-newrelic/src/i18n/translations/{new locale}.json` <br/>
