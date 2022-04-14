@@ -12,6 +12,7 @@ This site is hosted on [Gatsby Cloud](https://www.gatsbyjs.com/products/cloud/) 
 | Scenario | Severity | Resolution |
 | - | - | - |
 | Site is not loading | ❗ High | [Rollback a release](#rollback-a-release) |
+| [All localized pages are throwing 500s](#all-localized-pages-are-throwing-500s) | ❗ High | [Rollback a release](#rollback-a-release) |
 | Functionality is broken | ⚠️ Medium | [Rollback a release](#rollback-a-release) |
 | Alert has been triggered | ⚠️ Medium | [Respond to an incident](#respond-to-an-incident) |
 | Copy needs to be adjusted | 👀 Unknown | [Create an issue](https://github.com/newrelic/docs-website/issues/new/choose) or ping `@hero` in [#documentation](https://newrelic.slack.com/archives/C0DSGL3FZ) |
@@ -45,10 +46,13 @@ The following steps are for on-call engineers working at New Relic:
 4. Refer to the [**_troubleshooting dashboard_**](https://staging.one.nr/0e1wZmDZQ6P) to get an idea for what could be going on.
 5. Look at the [recent deployments](https://github.com/newrelic/docs-website/pulls?q=is%3Apr+is%3Aclosed+base%3Amain) to production to identify a PR that can be reverted.
 
-## Common Issues
+## Previous Issues
 
 ### Build Failing
 ```
 TypeError:Cannot read property 'slug' of undefined
 ```
 If you run into this error, it is likely the generic error coming from Gatsby ([#1164](https://github.com/newrelic/docs-website/issues/1164)). The solution to this is to "reset" the cache by making an update to one of the `gatsby-` files.
+
+### All localized pages are throwing 500s
+We had a build succeed and deploy once that had some kind of DSG error. This resulted in all our localized pages throwing 500s. This was a fluke on gatby cloud but if it occurs again you can roll back to a build in which the localized pages are showing up. You can also try rebuilding the current build as it's unlikely this would happen twice in a row.
