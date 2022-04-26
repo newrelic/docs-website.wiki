@@ -4,6 +4,7 @@
 - [Detailed Overview](#detailed-overview)
   - [Background](#background)
   - [Workflow 1: Queueing Translation Requests](#workflow-1-queueing-translation-requests)
+    - [Manually triggering workflow](#manually-triggering-workflow)
     - [Summary](#summary)
   - [Workflow 2a: Sending content for machine translation](#workflow-2a-sending-content-for-machine-translation)
     - [Summary](#summary-1)
@@ -75,10 +76,14 @@ Over the next two weeks, all of the changed files will be added to this queue co
 
 As part of the machine translation work, this step also determines whether a file is meant to be human or machine translated. To do this, we look at the `translate` frontmatter, which indicates to us what is meant to be human translated. Anything not included in the `translate` frontmatter, or if the frontmatter is missing entirely, indicates to us that a document should be machine translated. Once we know that, we set the `project_id` field in the `translations` database table for the translation request record.
 
+### Manually triggering workflow 
+
+There is an additional github action to be able to manually queue up specific files. This can be manually triggered in the Actions tab of github under the workflow `Manually Add Slugs to Translation Queue`. When clicking `Run workflow` you will be prompted to enter the slugs that you would like to queue up, separated by comma. An example input would be `src/content/docs/codestream/how-use-codestream/discuss-code.mdx,src/content/docs/infrastructure/host-integrations/host-integrations-list/nginx/nginx-integration.mdx`. You additionally can select to queue it up for machine translation and give a locale, such as `jp, kr`. 
+
 ### Summary
 
 - Executes: on every merge to the `main` branch`
-- Can be manually triggered? `No`
+- Can be manually triggered? `Yes`, when using manual version of workflow 
 - Steps:
   - Looks at the files that have been changed on the merge
   - Saves the filenames (or slugs) that have `translate` property in the frontmatter
