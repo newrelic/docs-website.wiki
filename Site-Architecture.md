@@ -263,7 +263,34 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 ## ✨ "Docs as a Service" JSON and XML endpoints
 
+### Docs JSON
+
+We generate a JSON file for every MDX file in `src/content/docs` with a `body` field containing an HTML string. That HTML string is a generic conversion of MDX. Those files used by the Docs Library Service to stitch that data into NerdGraph, which is then queried/rendered by the `nr1-help-xp` nerdlet. That nerdlet supports searching and rendering all docs content.
+
+Example JSON file: https://docs.newrelic.com/docs/new-relic-solutions/get-started/intro-new-relic.json
+
+### Data dictionary JSON
+
+The docs site generates one giant JSON file with all event and attribute data for the Data Dictionary Service to sync down daily.
+
+Endpoint is https://docs.newrelic.com/data-dictionary-1.json
+
 The Docs site has JSON and XML data endpoints that can be used however you see fit. These endpoints serve up docs content in a standard easy to use format.
+
+### Release notes JSON
+
+We generate one big JSON file with all agent release note data in it. This is fed to a service (unclear which) that I believe is stitched into Nerdgraph at `docs.agentReleases`
+
+https://docs.newrelic.com/api/agent-release-notes.json
+
+**Nerdgraph query example**
+
+```
+agentReleases(agentName: BROWSER) {
+  date
+  version
+}
+```
 
 ### Release Notes RSS Feed
 
