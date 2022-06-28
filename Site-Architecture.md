@@ -265,7 +265,7 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 ![docs-services-dark](https://user-images.githubusercontent.com/2952843/176317909-970715ee-de9a-46ee-9c83-8a15f512cdba.png)
 
-Diagram of dependent docs services and NR UI
+Diagram of dependent docs services and NR UI. Edit on [Excalidraw](https://excalidraw.com/#room=94b5ad2ac9f6d68f8a88,Cv_NIaQKZIim5UvPUdbC7w)
 
 ### Docs JSON
 
