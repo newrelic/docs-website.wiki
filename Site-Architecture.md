@@ -263,6 +263,10 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 ## ✨ "Docs as a Service" JSON and XML endpoints
 
+![docs-services-dark](https://user-images.githubusercontent.com/2952843/176317909-970715ee-de9a-46ee-9c83-8a15f512cdba.png)
+
+Diagram of dependent docs services and NR UI
+
 ### Docs JSON
 
 We generate a JSON file for every MDX file in `src/content/docs` with a `body` field containing an HTML string. That HTML string is a generic conversion of MDX. Those files used by the Docs Library Service to stitch that data into NerdGraph, which is then queried/rendered by the `nr1-help-xp` nerdlet. That nerdlet supports searching and rendering all docs content.
@@ -292,6 +296,18 @@ agentReleases(agentName: BROWSER) {
 }
 ```
 
+### What's New NR1 Announcements
+
+What's new announcements highlight new product features in the New Relic One Platform.
+
+https://docs.newrelic.com/api/nr1/content/nr1-announcements.json
+
+> This endpoint can be used to fetch the entire NR1 announcement.
+
+https://docs.newrelic.com/api/nr1/content/nr1-announcements/ids.json
+
+> This endpoint can be used to fetch just the ID of the NR1 announcement.
+
 ### Release Notes RSS Feed
 
 All Agents have an XML endpoint that can be used for RSS readers to fetch release notes data.
@@ -315,15 +331,3 @@ https://docs.newrelic.com/docs/security/new-relic-security/security-bulletins/fe
 All What's New content in `src/content/whats-new` is available in an RSS feed.
 
 https://docs.newrelic.com/whats-new/feed.xml
-
-### What's New NR1 Announcements
-
-What's new announcements highlight new product features in the New Relic One Platform.
-
-https://docs.newrelic.com/api/nr1/content/nr1-announcements.json
-
-> This endpoint can be used to fetch the entire NR1 announcement.
-
-https://docs.newrelic.com/api/nr1/content/nr1-announcements/ids.json
-
-> This endpoint can be used to fetch just the ID of the NR1 announcement.
