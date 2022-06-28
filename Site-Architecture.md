@@ -263,9 +263,10 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 ## ✨ "Docs as a Service" JSON and XML endpoints
 
-![docs-services-3x-dark](https://user-images.githubusercontent.com/2952843/176318825-bdd4ccd1-3109-49f1-af3f-9c777728696d.png)
+![docs-services-3x-dark-v2](https://user-images.githubusercontent.com/2952843/176322112-40a2bce7-c6ec-48a1-bc99-3179bf8584c3.png)
 
-Diagram of dependent docs services and NR UI. View/edit on [Excalidraw](https://excalidraw.com/#json=uIqYFdjgbHwzreaIrtn8k,R6SJhwzzcdV1OCx-jRWk4w)
+
+Diagram of dependent docs services and NR UI. View/edit on [Excalidraw](https://excalidraw.com/#json=lsJbfqbu5RTYGRzkrk-8K,9P1zlcK_h4SbTzZu0srrJw)
 
 ### Docs JSON
 
