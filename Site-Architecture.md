@@ -261,7 +261,7 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 - 😀 The PR is reviewed and merged into main
   - 🤖 The new translated content is automatically deployed
 
-## ✨ "Docs as a Service" JSON and XML endpoints
+## ✨ "Docs as a Service" services / dependencies
 
 ![Docs Eng Site Architecture@2x](https://user-images.githubusercontent.com/2952843/184030143-71633d43-8fb6-4919-8e5b-a8bbad31f1c5.png)
 
