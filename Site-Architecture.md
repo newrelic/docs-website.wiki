@@ -267,8 +267,6 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 View source on [New Relic Whimsical](https://whimsical.com/docs-eng-site-architecture-2vGaEgiPCjFBXHqv1yJTC5)
 
-Diagram of dependent docs services and NR UI. View/edit on [Excalidraw](https://excalidraw.com/#json=lsJbfqbu5RTYGRzkrk-8K,9P1zlcK_h4SbTzZu0srrJw)
-
 ### Docs JSON
 
 We generate a JSON file for every MDX file in `src/content/docs` with a `body` field containing an HTML string. That HTML string is a generic conversion of MDX. Those files used by the Docs Library Service to stitch that data into NerdGraph, which is then queried/rendered by the `nr1-help-xp` nerdlet. That nerdlet supports searching and rendering all docs content.
