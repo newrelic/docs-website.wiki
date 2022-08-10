@@ -263,7 +263,7 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 ## ✨ "Docs as a Service" services / dependencies
 
-![Docs Eng Site Architecture@2x (2)](https://user-images.githubusercontent.com/2952843/184031651-804ec5d2-03c0-4003-8009-5c103597604b.png)
+![Docs Eng Site Architecture@2x (3)](https://user-images.githubusercontent.com/2952843/184032747-12767ec3-75df-49f7-8af1-1fab57d800f5.png)
 
 View source on [New Relic Whimsical](https://whimsical.com/docs-eng-site-architecture-2vGaEgiPCjFBXHqv1yJTC5)
 
