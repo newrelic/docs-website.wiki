@@ -263,8 +263,9 @@ details on this flow, and work for New Relic, please contact the Developer Enabl
 
 ## ✨ "Docs as a Service" JSON and XML endpoints
 
-![docs-services-3x-dark-v2](https://user-images.githubusercontent.com/2952843/176322112-40a2bce7-c6ec-48a1-bc99-3179bf8584c3.png)
+![Docs Eng Site Architecture@2x](https://user-images.githubusercontent.com/2952843/184030143-71633d43-8fb6-4919-8e5b-a8bbad31f1c5.png)
 
+View source on [New Relic Whimsical](https://whimsical.com/docs-eng-site-architecture-2vGaEgiPCjFBXHqv1yJTC5)
 
 Diagram of dependent docs services and NR UI. View/edit on [Excalidraw](https://excalidraw.com/#json=lsJbfqbu5RTYGRzkrk-8K,9P1zlcK_h4SbTzZu0srrJw)
 
