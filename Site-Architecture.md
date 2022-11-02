@@ -93,7 +93,7 @@ The Bot will notify users of:
 
 To run the project locally, you will need the following dependencies:
 
-* Node 12.x
+* Node 16.x
 * Yarn
 
 To get the project running locally, follow these steps:
