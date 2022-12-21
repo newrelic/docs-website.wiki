@@ -14,7 +14,7 @@ This site is hosted on [Gatsby Cloud](https://www.gatsbyjs.com/products/cloud/) 
 | [All localized pages are throwing 500s](#all-localized-pages-are-throwing-500s) | ❗ High | [Rollback a release](#rollback-a-release) |
 | Functionality is broken | ⚠️ Medium | [Rollback a release](#rollback-a-release) |
 | Alert has been triggered | ⚠️ Medium | [Respond to an incident](#respond-to-an-incident) |
-| Copy needs to be adjusted | 👀 Unknown | [Ping `@hero` in [#help-documentation](https://newrelic.slack.com/archives/C0DSGL3FZ) |
+| Copy needs to be adjusted | 👀 Unknown | Ping `@hero` in [#help-documentation](https://newrelic.slack.com/archives/C0DSGL3FZ) |
 
 ## Rollback a release
 If the site is not loading, or a piece of functionality is broken, you will likely need to rollback to a stable release using the following steps. There are two ways to rollback a release:
