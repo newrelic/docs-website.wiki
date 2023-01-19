@@ -1,4 +1,4 @@
-### This doc is a work in progress to help outline some of the logic in our install pages
+#### ✨  This doc is a work in progress to help outline some of the logic in our install pages
 
 # Overrides
 
@@ -10,15 +10,6 @@ Currently we have 3 types of overrides:
 | replace     | This will replace an existing step when a given option is selected      | <pre>overrides:<br>  - filePath: 'src/install/java/download/maven.mdx'<br>    selectedOptions:<br>      - optionType: deployment<br>        options:<br>          - value: 'maven'</pre> |
 | skip   | This will skip (remove) an existing step when a given option is selected  | <pre>overrides:<br>  - skip: true<br>    selectedOptions:<br>      - optionType: deployment<br>        options:<br>          - value: 'maven'</pre> |
 | isConditionalStep   | This will keep a step hidden until a given option is selected  | <pre>overrides:<br>  - isConditionalStep: true<br>    selectedOptions:<br>      - optionType: deployment<br>        options:<br>          - value: 'maven'</pre> |
-
-#### replace
-This will replace an existing step when a given option is selected
-
-#### skip
-This will skip (remove) an existing step when a given option is selected
-
-#### isConditionalStep
-This will keep a step hidden until a given option is selected
 
 ## Override AND/OR logic
 
