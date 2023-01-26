@@ -112,10 +112,8 @@ Here is a list of the commonly-used directories (see below for a description of 
 
 ```
 .github/workflows/
-codemods/
 gatsby/
 plugins/
-rehype-plugins/
 scripts/actions/
 src/
   | @newrelic/gatsby-theme-newrelic/
@@ -132,7 +130,6 @@ src/
       | nav/
       | translations/
   | layouts/
-  | manual-edits/
   | nav/
   | pages/
   | templates/
@@ -142,10 +139,8 @@ src/
 | Path | Description |
 | - | - |
 | [`.github/workflows/`](https://github.com/newrelic/docs-website/tree/develop/.github/workflows) | Configuration for our Github actions ([see below](#-github-actions)) |
-| [`codemods/`](https://github.com/newrelic/docs-website/tree/develop/codemods) | Files & utilities used when migrating from the previous site |
 | [`gatsby/`](https://github.com/newrelic/docs-website/tree/develop/gatsby) | Gatsby lifecycle functions |
 | [`plugins/`](https://github.com/newrelic/docs-website/tree/develop/plugins) | Custom Gatsby plugins |
-| [`rehype-plugins/`](https://github.com/newrelic/docs-website/tree/develop/rehype-plugins) | Plugins used by [rehype](https://github.com/rehypejs/rehype) (HTML AST parser) |
 | [`scripts/actions/`](https://github.com/newrelic/docs-website/tree/develop/scripts/actions) | Node scripts used by Github actions |
 | [`src/@newrelic/gatsby-theme-newrelic/`](https://github.com/newrelic/docs-website/tree/develop/src/%40newrelic/gatsby-theme-newrelic) | [Shadowing](https://www.gatsbyjs.com/docs/how-to/plugins-and-themes/shadowing/) (replacing) parts of our theme |
 | [`src/announcements/`](https://github.com/newrelic/docs-website/tree/develop/src/announcements) | MDX files that power our [Announcement Banner](https://github.com/newrelic/gatsby-theme-newrelic/tree/develop/packages/gatsby-theme-newrelic#announcements) |
@@ -158,7 +153,6 @@ src/
 | [`src/i18n/nav/`](https://github.com/newrelic/docs-website/tree/develop/src/i18n/nav) | JSON files for navigation in other languages |
 | [`src/i18n/translations`](https://github.com/newrelic/docs-website/tree/develop/src/i18n/translations) | JSON files for individual translation strings |
 | [`src/layouts/`](https://github.com/newrelic/docs-website/tree/develop/src/layouts) | React components that control the overall site layout |
-| [`src/manual-edits/`](https://github.com/newrelic/docs-website/tree/develop/src/manual-edits) | Content that was adjusted manually during pre-migration development |
 | [`src/nav/`](https://github.com/newrelic/docs-website/tree/develop/src/nav) | YAML files for configuring the site navigation |
 | [`src/pages/`](https://github.com/newrelic/docs-website/tree/develop/src/pages) | Unique top-level pages (e.g. the [404](https://docs.newrelic.com/404) page) |
 | [`src/templates/`](https://github.com/newrelic/docs-website/tree/develop/src/templates) | React components that control page-specific layout |
@@ -176,14 +170,6 @@ _NOTE: The translated-related jobs are documented further in an internal documen
 | Provided by the Gatsby Cloud integration | PRs to and commits pushed to `develop` and `main` |
 
 Our integration with Gatsby Cloud provides a build job to ensure that the site can be built before a merge and provides a preview build of the branch. Once the build has finished, the `gatsby-cloud` bot will leave a comment on the associated PR with links to the preview and logs. You can always view the build progress by finding the job under the `Checks` section of your PR, clicking `Details`, and then following the link to Gatsby Cloud.
-
-### Build with Swiftype content
-
-| Workflow file | Trigger |
-| - | - |
-| [`build-with-swiftype-content.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/workflows/build-with-swiftype-content.yml) | Not currently running |
-
-This will run at regular intervals and gather "related resources" for each page using _Swiftype_. This is done by running a script (`yarn run build:related-content`), checking in some additional files, and pushing the new content to `main`. We have a [similar action](https://github.com/newrelic/developer-website/blob/develop/.github/workflows/fetch-related-content.yml) for the developer website that runs every day.
 
 ### Add slugs to translation queue
 
