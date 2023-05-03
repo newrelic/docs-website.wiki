@@ -263,9 +263,9 @@ Example embed: https://docs.newrelic.com/docs/new-relic-solutions/get-started/in
 
 The docs site generates one giant JSON file with all event and attribute data for the Data Dictionary Service to sync down daily.
 
-Endpoint is https://docs.newrelic.com/data-dictionary-1.json
+The data dictionary is stitched into NerdGraph and is used by Query Builder UI to display event and attribute definitions.
 
-The Docs site has JSON and XML data endpoints that can be used however you see fit. These endpoints serve up docs content in a standard easy to use format.
+Endpoint is https://docs.newrelic.com/data-dictionary-1.json
 
 ### Release notes JSON
 
