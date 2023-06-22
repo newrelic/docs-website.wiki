@@ -274,7 +274,7 @@ The Docs site has a directory with all agent release notes.  These notes are con
 
 The release notes JSON is generated and placed into the S3 via this workflow: [https://github.com/newrelic/docs-website/actions/workflows/agent-release-notes.yml](https://github.com/newrelic/docs-website/actions/workflows/agent-release-notes.yml).
 
-Nerdgraph hits this endpoint and adds the data to be queryable in the NR api via this file in GHE: apps/http_services/lib/services/doc_site_api.ex
+Nerdgraph hits this endpoint and adds the data to be queryable in the NR api via this file in GHE in the `after/nerd-graph` repo: apps/http_services/lib/services/doc_site_api.ex
 
 **Nerdgraph query example**
 
