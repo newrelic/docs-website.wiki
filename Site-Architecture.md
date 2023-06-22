@@ -279,6 +279,9 @@ The release notes JSON is generated and placed into the S3 via this workflow: [h
 - The Agent update recommendation services uses this endpoint to store the agent release notes json in NRDB via the service `apm-services/agent-update-recommendations` via this file: `src/main/java/com/newrelic/agentupdaterecommendations/AgentUpdateRecommendationsApplicationModule.java`
 
 - Nerdgraph hits this endpoint and adds the data to be queryable in the NR api via this file in GHE in the `after/nerd-graph` repo: `apps/http_services/lib/services/doc_site_api.ex`
+-- A key examples using this data in nerdgraph are the `open-source/nr1-install-newrelic` repo.
+-- Another example is the `onyx/shared-component-agent-update` 
+
 
 **Nerdgraph query example**
 
