@@ -21,6 +21,7 @@
     - [Auto-assign reviewer](#auto-assign-reviewer)
   - [✅ Content Translation workflow](#-content-translation-workflow)
   - [✨ "Docs as a Service" JSON and XML endpoints](#-docs-as-a-service-services--dependencies)
+    - [Release Notes JSON](#release-notes-json)
     - [Release Notes RSS Feed](#release-notes-rss-feed)
     - [Security Bulletins RSS Feed](#security-bulletins-rss-feed)
     - [What's New RSS Feed](#whats-new-rss-feed)
@@ -293,6 +294,12 @@ https://docs.newrelic.com/api/nr1/content/nr1-announcements.json
 https://docs.newrelic.com/api/nr1/content/nr1-announcements/ids.json
 
 > This endpoint can be used to fetch just the ID of the NR1 announcement.
+
+### Release Notes JSON
+
+The Docs site has a directory with all agent release notes.  These notes are consumed and formatted into a JSON object for New Relic to reference as it comes to updates to various releases.  The notes are hosted at this url: [https://docs-assets.newrelic-external.com/release-notes-json](https://docs-assets.newrelic-external.com/release-notes-json) which is a custom domain name pointing to an S3 bucket.
+
+The release notes JSON is generated and placed into the S3 via this workflow: [https://github.com/newrelic/docs-website/actions/workflows/agent-release-notes.yml](https://github.com/newrelic/docs-website/actions/workflows/agent-release-notes.yml).
 
 ### Release Notes RSS Feed
 
