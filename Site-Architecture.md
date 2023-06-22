@@ -19,6 +19,7 @@
     - [Sync data dictionary](#sync-data-dictionary)
     - [Validate Pull Request](#validate-pull-request)
     - [Auto-assign reviewer](#auto-assign-reviewer)
+    - [Generate Agent Release Notes](#generate-agent-release-notes)
   - [✅ Content Translation workflow](#-content-translation-workflow)
   - [✨ "Docs as a Service" JSON and XML endpoints](#-docs-as-a-service-services--dependencies)
     - [Release Notes JSON](#release-notes-json)
@@ -233,6 +234,13 @@ Builds the site, runs a test suite, and lints the code. This is run on every pul
 | [`auto_assign.yml`](https://github.com/newrelic/docs-website/blob/develop/.github/auto_assign.yml) | Pull request created or marked ready-for-review, and also labeled `from_tw` |
 
 Automatically assigns a member of the documentation team as reviewer.
+
+### Generate Agent Release Notes
+- On push to `main`:
+  - Converts a select amount of `.mdx` release notes files on docs website and turns them into a JSON file
+  - Uploads JSON file to S3 bucket with custom domain name
+  - *NOTE:* Known issue where release notes data is updated before latest release note is published
+
 
 ## ✅ Content Translation workflow
 
