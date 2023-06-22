@@ -282,7 +282,7 @@ The release notes JSON is generated and placed into the S3 via this workflow: [h
   - A key examples using this data in nerdgraph are the `open-source/nr1-install-newrelic` repo.
   - Another example is the `onyx/shared-component-agent-update`
 
-- (Dashboard that shows number of requests)[https://staging.onenr.io/0GbRm3vNVQy]
+- [Dashboard that shows number of requests](https://staging.onenr.io/0GbRm3vNVQy)
 
 
 **Nerdgraph query example**
