@@ -80,8 +80,7 @@ For more information about our CD settings, check out the site settings in [Gats
 
 Gatsby Cloud uses the Gatsby Cloud Slack Bot to send event notifications to 2 different internal Slack channels:
 
-- `#docs_site_deploys`
-- `#dev-enablement-bots`
+- `#doc_eng_bots`
 
 
 The Bot will notify users of:
