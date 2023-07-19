@@ -1,3 +1,5 @@
+!! This has a new home and is under development in [Google Docs](https://docs.google.com/document/d/1TbRB7RTQPdcborLL6NQnXHJBXdnqN4T3gsQTDZ2MTq0/edit). This page will be removed once we complete renovating the doc. !!
+
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
