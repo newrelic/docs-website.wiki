@@ -30,3 +30,9 @@ Add the new language and any exclusions. Make sure to update both the excludePat
 ## 🐘 postgres
 1. Update the locales table with the new locale
     * This is a table just for locale foreign keys. If we don't include the new locale the others tables will fail to relate. We may streamline this later but at the moment it is manual
+
+## 🥅 netlify
+1. Make sure the sites have an environment variable set to production
+
+## 🍪 osano
+1. Add the netlify url to osano to add the sites js assets as essential
