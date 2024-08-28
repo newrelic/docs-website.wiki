@@ -35,4 +35,4 @@ Add the new language and any exclusions. Make sure to update both the excludePat
 1. Make sure the sites have an environment variable set to production
 
 ## 🍪 osano
-1. Add the netlify url to osano to add the sites js assets as essential
+1. [Classify the scripts for the i18n site as essential in Osano](https://newrelic.atlassian.net/wiki/spaces/DOCSENG/pages/3646488583/Osano+How+To+s).
